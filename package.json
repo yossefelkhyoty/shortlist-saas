@@ -1,0 +1,13 @@
+{
+  "name": "shortlist-saas",
+  "version": "1.0.0",
+  "description": "Shortlist — AI Search Visibility & Trust-Signal Optimization Platform (GEO / AI SEO)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["saas", "geo", "ai-visibility", "generative-engine-optimization", "local-seo"],
+  "author": "Shortlist Team",
+  "license": "MIT"
+}

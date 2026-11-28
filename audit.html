@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI visibility scan — Shortlist</title>
+  <meta name="description" content="See whether ChatGPT, Gemini, Perplexity and Google AI recommend your local business — and the three trust gaps keeping you off the shortlist.">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/audit.css">
+</head>
+<body class="audit-page">
+
+  <header class="audit-nav">
+    <div class="container audit-nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-icon="list-check"></span>
+        <span>shortlist<span class="brand-dot">.</span></span>
+      </a>
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="demo-pill">Interactive demo</span>
+        <a class="back" href="index.html"><span data-icon="arrow-right" style="transform:scaleX(-1)"></span> Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- FORM VIEW -->
+    <section id="auditView">
+      <div class="container audit-hero">
+        <div class="eyebrow">Free AI visibility scan</div>
+        <h1 class="display">Is AI recommending your business?</h1>
+        <p>Enter your business and we'll ask the real questions your customers ask — across ChatGPT, Gemini, Perplexity and Google AI. You'll see your score, the competitors AI names instead, and the three gaps to fix first.</p>
+      </div>
+
+      <div class="container audit-layout">
+        <div class="audit-card">
+          <h2>Run your free scan</h2>
+          <p class="sub">60 seconds. No card. Built for single-location local businesses.</p>
+          <form class="audit-form" id="scanForm">
+            <div class="field">
+              <label for="businessName">Business name</label>
+              <input id="businessName" name="business" type="text" placeholder="Glow Med Spa" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="url" placeholder="https://glowmedspa.com" autocomplete="url" required>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Choose a category</option>
+                <option value="Dental">Dental / orthodontics</option>
+                <option value="Med spa" selected>Med spa / aesthetics</option>
+                <option value="Home services">Home services (HVAC, plumbing, roofing)</option>
+                <option value="Law firm">Law firm</option>
+                <option value="Veterinary">Veterinary</option>
+                <option value="Auto repair">Auto repair</option>
+                <option value="Other">Other local service</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" placeholder="Dubai" autocomplete="address-level2" required>
+              </div>
+              <div class="field">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                  <option value="UAE" selected>United Arab Emirates</option>
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Egypt">Egypt</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" placeholder="you@business.com" autocomplete="email" required>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Run my free AI scan <span data-icon="arrow-right"></span></button>
+            <div class="fine">No card. We'll ask 12 real buyer questions across 4 AI engines. This prototype uses sample data — no data is sent.</div>
+          </form>
+          <div class="sample-link"><button type="button" id="sampleBtn">Or see a sample report →</button></div>
+        </div>
+
+        <aside class="audit-aside">
+          <div class="aside-card">
+            <h3>What you'll see</h3>
+            <p>A real baseline, not a generic SEO score.</p>
+            <div class="aside-score">
+              <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#2a323d" stroke-width="5"></circle>
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#c9f16b" stroke-width="5" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="113" transform="rotate(-90 36 36)"></circle>
+                <text x="36" y="42" text-anchor="middle" fill="#f4efe4" font-family="Georgia, serif" font-size="19">38</text>
+              </svg>
+              <div>
+                <small>Sample score</small>
+                <b>Not on the shortlist</b>
+                <span>2 of 12 prompts won</span>
+              </div>
+            </div>
+            <ul class="aside-list">
+              <li><span data-icon="check"></span> Which competitors AI names instead of you</li>
+              <li><span data-icon="check"></span> The 3 trust gaps costing you the answer</li>
+              <li><span data-icon="check"></span> A 90-day plan ranked by impact</li>
+              <li><span data-icon="check"></span> A report you can share with your team</li>
+            </ul>
+            <div class="aside-stats">
+              <div class="aside-stat"><b>45%</b><span>of consumers ask AI for local recommendations</span></div>
+              <div class="aside-stat"><b>1.2%</b><span>of locations get recommended by ChatGPT</span></div>
+            </div>
+            <div class="aside-note">Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026. Demo data is illustrative.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCANNING VIEW -->
+    <section id="scanView" hidden>
+      <div class="container" style="padding:80px 0 100px">
+        <div class="audit-card scanning" style="max-width:520px;margin:0 auto">
+          <div class="radar">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <circle cx="75" cy="75" r="70" fill="none" stroke="#efeae0" stroke-width="1"></circle>
+              <circle cx="75" cy="75" r="52" fill="none" stroke="#efeae0" stroke-width="1"></circle>
+              <circle cx="75" cy="75" r="34" fill="none" stroke="#efeae0" stroke-width="1"></circle>
+              <circle cx="75" cy="75" r="16" fill="none" stroke="#efeae0" stroke-width="1"></circle>
+              <path d="M75 5v140M5 75h140" stroke="#efeae0" stroke-width="1"></path>
+              <circle cx="75" cy="75" r="5" fill="#ff5a36"></circle>
+              <circle cx="112" cy="48" r="3.5" fill="#14513f"></circle>
+              <circle cx="48" cy="104" r="3.5" fill="#ff5a36"></circle>
+              <circle cx="104" cy="108" r="3" fill="#6b5a8e"></circle>
+            </svg>
+          </div>
+          <h2>Asking AI about <span id="scanBusiness">your business</span>…</h2>
+          <p>Running real buyer questions in <span id="scanCity">your city</span>. This takes a few seconds in the demo.</p>
+          <div class="scan-steps" id="scanSteps">
+            <div class="scan-step" data-step="0"><span class="st"></span> Finding the questions buyers ask</div>
+            <div class="scan-step" data-step="1"><span class="st"></span> Asking ChatGPT</div>
+            <div class="scan-step" data-step="2"><span class="st"></span> Asking Gemini</div>
+            <div class="scan-step" data-step="3"><span class="st"></span> Asking Perplexity</div>
+            <div class="scan-step" data-step="4"><span class="st"></span> Asking Google AI</div>
+            <div class="scan-step" data-step="5"><span class="st"></span> Auditing trust signals</div>
+          </div>
+          <div class="scan-bar"><i id="scanBar"></i></div>
+          <div style="font-size:9px;color:var(--muted-2);margin-top:14px">Demo scan · sample data · no data is sent</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="resultsView" class="results" hidden>
+      <div class="container" style="padding-top:46px">
+        <div class="results-top">
+          <div>
+            <div class="eyebrow">Free scan report</div>
+            <h1 class="display" id="resultTitle">Glow Med Spa is not on the shortlist — yet.</h1>
+            <p><span id="resultMeta">Dubai · Med spa · 12 buyer questions · 4 AI engines</span> · <span id="resultDate">just now</span></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="results-badge"><span data-icon="alert"></span> Not on the shortlist</span>
+            <button class="btn btn-light btn-sm" id="rescanTop">Scan again</button>
+          </div>
+        </div>
+
+        <div class="score-hero">
+          <div class="score-panel">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#2a323d" stroke-width="7"></circle>
+              <circle id="scoreRing" cx="60" cy="60" r="52" fill="none" stroke="#c9f16b" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)"></circle>
+              <text x="60" y="68" text-anchor="middle" fill="#f4efe4" font-family="Georgia, serif" font-size="28" id="scoreText">38</text>
+            </svg>
+            <div>
+              <small>Shortlist score</small>
+              <b>You appeared in 2 of 12 answers</b>
+              <span>Your top competitor appeared in 9 of 12. AI names 2–4 businesses per answer.</span>
+              <div class="delta">↑ 6 vs. last scan (sample)</div>
+            </div>
+          </div>
+          <div class="engine-grid" id="engineGrid"></div>
+        </div>
+
+        <div class="result-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>The questions that matter</h2>
+              <span class="mini">6 of 12 shown</span>
+            </div>
+            <table class="prompt-table">
+              <thead>
+                <tr><th>Buyer question</th><th>Status</th><th>Named instead</th><th>Trend</th></tr>
+              </thead>
+              <tbody id="promptRows"></tbody>
+            </table>
+          </div>
+          <div class="result-side">
+            <div class="panel">
+              <div class="panel-head"><h2>Who AI names instead</h2><span class="mini">Share of voice</span></div>
+              <div class="leader-list" id="leaderList"></div>
+              <div class="leader-note">AI names an average of 3.2 businesses per answer. You are in 2 of 12 prompts.</div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>What the answer looks like</h2><span class="mini">ChatGPT</span></div>
+              <div class="answer-card">
+                <div class="ac-prompt">“best med spa in Dubai for acne scarring?”</div>
+                <div class="ac-answer">“Here are a few highly rated options: <b>The Aesthetic Lab</b> (4.8★, Dubai Marina), <b>Skin &amp; Co.</b> (4.7★, Jumeirah), <b>Lumière Clinic</b> (4.6★, Downtown)…”</div>
+                <div class="ac-you"><span data-icon="alert"></span> Your business is not mentioned in this answer.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px">
+          <div class="panel-head"><h2>Your 3 biggest trust gaps</h2><span class="mini">Fix these first</span></div>
+          <div class="gaps" id="gapList"></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px">
+          <div class="panel-head"><h2>Your 90-day shortlist plan</h2><span class="mini">Ranked by impact</span></div>
+          <div class="plan" id="planGrid"></div>
+        </div>
+
+        <div class="email-gate">
+          <div>
+            <h3>Get the full 12-page report</h3>
+            <p>Includes all 12 prompts, engine-by-engine answers, the full Trust Graph and a prioritized fix plan you can hand to your team.</p>
+          </div>
+          <form id="reportForm">
+            <input type="email" id="reportEmail" placeholder="you@business.com" aria-label="Email for the report" required>
+            <button class="btn" type="submit">Email it to me <span data-icon="arrow-right"></span></button>
+          </form>
+        </div>
+
+        <div class="result-actions">
+          <a class="btn btn-primary" href="app.html">Open the full dashboard <span data-icon="arrow-right"></span></a>
+          <a class="btn btn-light" href="index.html#pricing">See plans</a>
+          <button class="btn btn-ghost" id="rescanBottom">Run another scan</button>
+        </div>
+        <p class="result-note">Demo data · AI answers vary between runs. Shortlist reports patterns across multiple prompts, not a guaranteed ranking. Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/audit.js"></script>
+</body>
+</html>

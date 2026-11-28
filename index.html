@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shortlist — Be the business AI recommends</title>
+  <meta name="description" content="45% of customers ask AI who to hire. Shortlist tracks whether ChatGPT, Gemini, Perplexity and Google AI recommend your local business — and fixes the trust signals that keep you off the list.">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Shortlist home">
+        <span class="brand-mark" data-icon="list-check"></span>
+        <span>shortlist<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#product">Product</a>
+        <a href="#how">How it works</a>
+        <a href="#who">Who it's for</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#agencies">For agencies</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-login" href="app.html">Log in</a>
+        <a class="btn btn-primary btn-sm" href="audit.html">
+          Free AI scan
+          <span data-icon="arrow-right"></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#product">Product</a>
+    <a href="#how">How it works</a>
+    <a href="#who">Who it's for</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#agencies">For agencies</a>
+    <a href="app.html">Log in</a>
+    <a class="btn btn-primary" href="audit.html">Run my free AI scan <span data-icon="arrow-right"></span></a>
+  </div>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">AI search visibility for local business</div>
+          <h1 class="display h1">Be the business <span class="highlight">AI recommends.</span></h1>
+          <p class="lede">45% of customers now ask ChatGPT, Gemini and Google AI who to hire. Shortlist shows whether you make the list — then fixes the trust signals that keep you off it.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="audit.html">
+              Run my free AI scan
+              <span data-icon="arrow-right"></span>
+            </a>
+            <a class="btn btn-light btn-lg" href="app.html">
+              <span data-icon="play"></span>
+              See the product
+            </a>
+          </div>
+          <div class="hero-note">
+            <span data-icon="check"></span> No card
+            <span class="dot"></span>
+            <span data-icon="check"></span> 60-second scan
+            <span class="dot"></span>
+            <span data-icon="check"></span> Real AI answers
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Example AI answer showing competitors recommended instead of your business">
+          <div class="hero-glow"></div>
+          <div class="chat-card">
+            <div class="chat-head">
+              <div class="chat-dots"><span></span><span></span><span></span></div>
+              <div class="chat-title">Live buyer question</div>
+              <div class="chat-title" style="color:var(--green)">ChatGPT</div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-prompt">
+                <div>best med spa in Dubai for acne scarring?</div>
+              </div>
+              <div class="chat-answer">
+                <p>Here are a few highly rated options to consider:</p>
+                <div class="ai-list">
+                  <div class="ai-item">
+                    <div class="ai-rank">1</div>
+                    <div class="ai-logo" style="background:#14513f">AL</div>
+                    <div class="ai-item-body"><b>The Aesthetic Lab</b><span>Dubai Marina · 4.8 ★ (128 reviews)</span></div>
+                    <div class="ai-stars">4.8 ★</div>
+                  </div>
+                  <div class="ai-item">
+                    <div class="ai-rank">2</div>
+                    <div class="ai-logo" style="background:#c17a3f">SC</div>
+                    <div class="ai-item-body"><b>Skin &amp; Co.</b><span>Jumeirah · 4.7 ★ (94 reviews)</span></div>
+                    <div class="ai-stars">4.7 ★</div>
+                  </div>
+                  <div class="ai-item">
+                    <div class="ai-rank">3</div>
+                    <div class="ai-logo" style="background:#6b5a8e">LC</div>
+                    <div class="ai-item-body"><b>Lumière Clinic</b><span>Downtown · 4.6 ★ (76 reviews)</span></div>
+                    <div class="ai-stars">4.6 ★</div>
+                  </div>
+                  <div class="ai-item you">
+                    <div class="ai-rank">?</div>
+                    <div class="ai-logo">GM</div>
+                    <div class="ai-item-body"><b>Glow Med Spa</b><span>Your business — not mentioned in this answer</span></div>
+                    <div class="miss-chip">MISSING</div>
+                  </div>
+                </div>
+                <p style="font-size:11.5px;color:var(--muted);margin:0">Shortlist scans 12 buyer questions across 4 AI engines to find the pattern.</p>
+              </div>
+            </div>
+            <div class="chat-foot">
+              <span><b>2 of 12</b> prompts won</span>
+              <span>4 engines · weekly</span>
+            </div>
+          </div>
+
+          <div class="score-float">
+            <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="none" stroke="#2a323d" stroke-width="4"></circle>
+              <circle cx="24" cy="24" r="20" fill="none" stroke="#c9f16b" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="77.9" transform="rotate(-90 24 24)"></circle>
+            </svg>
+            <div>
+              <small>Shortlist score</small>
+              <b>38 / 100</b>
+              <span class="up">↑ 6 this month</span>
+            </div>
+          </div>
+          <div class="engine-float">
+            <span class="pulse"></span>
+            <span>4 AI engines checked</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY STRIP -->
+    <div class="strip">
+      <div class="container strip-inner">
+        <span class="strip-label">Built for businesses that live on local trust</span>
+        <div class="strip-items">
+          <span class="strip-chip"><span data-icon="tooth"></span> Dental</span>
+          <span class="strip-chip"><span data-icon="sparkles"></span> Med spa</span>
+          <span class="strip-chip"><span data-icon="wrench"></span> Home services</span>
+          <span class="strip-chip"><span data-icon="scale"></span> Law firms</span>
+          <span class="strip-chip"><span data-icon="users"></span> Agencies</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats-band" id="why">
+      <div class="container">
+        <div class="stats-head">
+          <div>
+            <div class="eyebrow">Why now</div>
+            <h2 class="display h2">The buyer journey moved. Most local businesses didn't.</h2>
+          </div>
+          <p>AI search is not a niche experiment anymore. It is where high-intent local decisions start — and the shortlist is brutally small.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat reveal">
+            <div class="num">45%</div>
+            <div class="label">of U.S. consumers used AI for a local business recommendation in the past year — up from 6%.</div>
+            <div class="src">BrightLocal, Local Consumer Review Survey 2026</div>
+          </div>
+          <div class="stat reveal reveal-delay-1">
+            <div class="num">1.2%</div>
+            <div class="label">of business locations were recommended by ChatGPT, vs. 35.9% in Google's local 3-pack.</div>
+            <div class="src">SOCi, 2026 Local Visibility Index</div>
+          </div>
+          <div class="stat reveal reveal-delay-2">
+            <div class="num">4.2★</div>
+            <div class="label">average rating of the businesses AI recommends. Reviews are a gate, not a tie-breaker.</div>
+            <div class="src">SOCi, 2026 Local Visibility Index</div>
+          </div>
+          <div class="stat reveal reveal-delay-3">
+            <div class="num">3–30×</div>
+            <div class="label">harder to earn an AI recommendation than a spot in Google's local pack.</div>
+            <div class="src">SOCi, 2026 Local Visibility Index</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section" id="product">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <div class="eyebrow">The shortlist economy</div>
+            <h2 class="display h2">Google gave you ten blue links.<br>AI gives you a shortlist.</h2>
+          </div>
+          <div class="sec-head-aside">
+            <p>The tools that got you to page one don't tell you why AI picked someone else. Shortlist closes that gap.</p>
+            <a class="link-arrow" href="audit.html">Check your business <span data-icon="arrow-right"></span></a>
+          </div>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <div class="problem-num">01</div>
+            <h3>If you're not named, you're not in the room.</h3>
+            <p>AI answers name two to four businesses, not ten. There is no page two. The buyer never sees the other options.</p>
+            <div class="mini-visual">
+              <div class="mini-bar"><span>You</span><span class="track"><span class="fill" style="width:17%"></span></span><span>2/12</span></div>
+              <div class="mini-bar"><span>Competitor</span><span class="track"><span class="fill" style="width:75%"></span></span><span>9/12</span></div>
+            </div>
+          </article>
+          <article class="problem-card reveal reveal-delay-1">
+            <div class="problem-num">02</div>
+            <h3>Trust is the filter.</h3>
+            <p>AI recommends businesses with 4.2+ stars, accurate profiles and consistent facts across the web. Great work isn't enough if the data is messy.</p>
+            <div class="mini-visual">
+              <div class="mini-bar"><span>Rating</span><span class="track"><span class="fill" style="width:82%"></span></span><span>4.1</span></div>
+              <div class="mini-bar"><span>Profile</span><span class="track"><span class="fill" style="width:64%"></span></span><span>78%</span></div>
+            </div>
+          </article>
+          <article class="problem-card reveal reveal-delay-2">
+            <div class="problem-num">03</div>
+            <h3>Dashboards don't fix anything.</h3>
+            <p>Knowing your score is step one. You need the pages, reviews, schema and citations AI actually reads — done for you.</p>
+            <div class="mini-visual">
+              <div class="mini-bar"><span>Content gap</span><span class="track"><span class="fill" style="width:35%"></span></span><span>High</span></div>
+              <div class="mini-bar"><span>Review velocity</span><span class="track"><span class="fill" style="width:52%"></span></span><span>Med</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <div class="eyebrow">How Shortlist works</div>
+            <h2 class="display h2">From invisible to shortlisted<br>in four moves.</h2>
+          </div>
+          <div class="sec-head-aside">
+            <p>No new dashboard to babysit. One loop: scan, diagnose, fix, monitor. Repeat until AI names you.</p>
+            <a class="link-arrow" href="app.html">Open the live demo <span data-icon="arrow-right"></span></a>
+          </div>
+        </div>
+        <div class="how-grid">
+          <article class="how-card reveal">
+            <div class="how-step">STEP 01</div>
+            <div class="how-icon"><span data-icon="search"></span></div>
+            <h3>Scan the real questions</h3>
+            <p>We ask what your customers ask, in your city, across ChatGPT, Gemini, Perplexity and Google AI.</p>
+            <span class="tag"><span data-icon="clock"></span> 60 seconds</span>
+          </article>
+          <article class="how-card reveal reveal-delay-1">
+            <div class="how-step">STEP 02</div>
+            <div class="how-icon"><span data-icon="layers"></span></div>
+            <h3>Diagnose the trust gap</h3>
+            <p>Your Trust Graph audits reviews, profile accuracy, citations, schema and content — the signals AI uses to decide.</p>
+            <span class="tag"><span data-icon="target"></span> 40+ signals</span>
+          </article>
+          <article class="how-card reveal reveal-delay-2">
+            <div class="how-step">STEP 03</div>
+            <div class="how-icon"><span data-icon="wand"></span></div>
+            <h3>Fix what matters first</h3>
+            <p>Get a 90-day plan, AI-drafted pages, FAQs, schema and review scripts. Publish yourself or let us do it.</p>
+            <span class="tag"><span data-icon="check"></span> Done-with-you</span>
+          </article>
+          <article class="how-card reveal reveal-delay-3">
+            <div class="how-step">STEP 04</div>
+            <div class="how-icon"><span data-icon="bell"></span></div>
+            <h3>Monitor the shortlist</h3>
+            <p>Track your position weekly, get alerts when competitors move, and see AI referrals in GA4.</p>
+            <span class="tag"><span data-icon="refresh"></span> Weekly</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT PREVIEW -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <div class="eyebrow">The product</div>
+            <h2 class="display h2">One screen.<br>The whole AI shortlist.</h2>
+          </div>
+          <div class="sec-head-aside">
+            <p>See who AI recommends, why they win, and what to fix first. Built for owners, not analysts.</p>
+            <a class="link-arrow" href="app.html">Explore the dashboard <span data-icon="arrow-right"></span></a>
+          </div>
+        </div>
+
+        <div class="preview-wrap reveal">
+          <div class="preview-frame">
+            <div class="preview-topbar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url">app.shortlist.ai / overview</div>
+              <div style="width:40px"></div>
+            </div>
+            <div class="preview-body">
+              <aside class="preview-side">
+                <div class="preview-logo"><span class="m">S</span> shortlist.</div>
+                <div class="preview-nav">
+                  <span class="active"><i></i> Overview</span>
+                  <span><i></i> Shortlist scan</span>
+                  <span><i></i> Competitors</span>
+                  <span><i></i> Trust graph</span>
+                  <span><i></i> Fix plan</span>
+                  <span><i></i> Reports</span>
+                </div>
+                <div style="margin-top:26px;padding:10px 8px;border:1px solid #2a323d;border-radius:8px">
+                  <div style="font-size:7px;color:#8f98a4;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">This week</div>
+                  <div style="font-size:9px;font-weight:700;color:#c9f16b">2 new fixes ready</div>
+                </div>
+              </aside>
+              <div class="preview-main">
+                <div class="preview-head">
+                  <div>
+                    <h4>Glow Med Spa <span style="font-size:8px;color:var(--muted);font-weight:600">· Dubai</span></h4>
+                    <p>Last scan: 2 hours ago · 12 prompts · 4 engines</p>
+                  </div>
+                  <div class="fake-btn">Run scan</div>
+                </div>
+                <div class="preview-kpis">
+                  <div class="preview-kpi"><small>Shortlist score</small><b>38</b><em>+6</em></div>
+                  <div class="preview-kpi"><small>Prompts won</small><b>2/12</b></div>
+                  <div class="preview-kpi"><small>Share of voice</small><b>18%</b></div>
+                  <div class="preview-kpi"><small>AI referrals</small><b>24</b><em>+12%</em></div>
+                </div>
+                <div class="preview-charts">
+                  <div class="preview-panel">
+                    <h5>Shortlist score <span>Last 8 weeks</span></h5>
+                    <svg class="preview-chart" viewBox="0 0 420 100" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#ff5a36" stop-opacity=".22"/>
+                          <stop offset="100%" stop-color="#ff5a36" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,78 C30,76 42,70 70,68 S110,72 140,60 S180,54 210,50 S250,44 280,40 S320,32 350,30 S390,22 420,18 L420,100 L0,100 Z" fill="url(#areaGrad)"></path>
+                      <path d="M0,78 C30,76 42,70 70,68 S110,72 140,60 S180,54 210,50 S250,44 280,40 S320,32 350,30 S390,22 420,18" fill="none" stroke="#ff5a36" stroke-width="2.5" stroke-linecap="round"></path>
+                      <circle cx="420" cy="18" r="4" fill="#ff5a36" stroke="#fff" stroke-width="2"></circle>
+                    </svg>
+                  </div>
+                  <div class="preview-panel">
+                    <h5>Who AI names <span>Share of voice</span></h5>
+                    <div class="preview-list">
+                      <div class="preview-list-row"><span class="rank">1</span><span class="name">The Aesthetic Lab</span><span class="bar"><i style="width:86%"></i></span></div>
+                      <div class="preview-list-row"><span class="rank">2</span><span class="name">Skin &amp; Co.</span><span class="bar"><i style="width:71%"></i></span></div>
+                      <div class="preview-list-row"><span class="rank">3</span><span class="name">Lumière Clinic</span><span class="bar"><i style="width:54%"></i></span></div>
+                      <div class="preview-list-row you"><span class="rank">4</span><span class="name">Glow Med Spa</span><span class="bar"><i style="width:18%"></i></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-callout one"><span data-icon="target"></span><div>Your score, across 4 engines<small>Updated every week</small></div></div>
+          <div class="preview-callout two"><span data-icon="wand"></span><div>Fix plan ranked by impact<small>Not another data dump</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <div class="eyebrow">Everything you need</div>
+            <h2 class="display h2">Monitor. Diagnose. Fix. Prove it.</h2>
+          </div>
+          <div class="sec-head-aside">
+            <p>Most tools stop at a chart. Shortlist is built around the work that actually changes the answer.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon"><span data-icon="search"></span></div>
+            <h3>Shortlist Audit</h3>
+            <p>Real buyer prompts, localized to your city, run across the AI engines that matter. See exactly where you appear — and where you don't.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon"><span data-icon="layers"></span></div>
+            <h3>Trust Graph</h3>
+            <p>A 40-point audit of the reviews, profile accuracy, citations, schema and content AI relies on. Find the gate before it locks you out.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon"><span data-icon="wand"></span></div>
+            <h3>Fix Engine</h3>
+            <p>Prioritized actions and AI-drafted content: service pages, FAQs, schema, review requests. Publish yourself or hand it to us.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><span data-icon="star"></span></div>
+            <h3>Review Velocity</h3>
+            <p>Turn happy customers into the 4.2★+ signal AI uses as a gate. Automated requests, smart timing, no awkward asks.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon"><span data-icon="chart"></span></div>
+            <h3>AI Referral Analytics</h3>
+            <p>Connect GA4 and see which AI engines send traffic, calls and bookings — not just mentions. Prove the ROI.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-2" id="agencies">
+            <div class="feature-icon"><span data-icon="users"></span></div>
+            <h3>Agency White-label</h3>
+            <p>Your logo, your domain, your margins. Add AI visibility to every local retainer without building a new service.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section class="section audience" id="who">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <div class="eyebrow">Who it's for</div>
+            <h2 class="display h2">If your customer asks AI who to call,<br>you need this.</h2>
+          </div>
+          <div class="sec-head-aside">
+            <p style="color:rgba(244,239,228,.55)">High-ticket local services win or lose on trust. These are the categories where the shortlist moves revenue.</p>
+          </div>
+        </div>
+        <div class="audience-grid">
+          <article class="aud-card reveal">
+            <div class="aud-icon"><span data-icon="tooth"></span></div>
+            <h3>Dentists &amp; orthodontists</h3>
+            <p>New patients are asking AI for the best dentist in town. Be the name it gives — not the one it skips.</p>
+            <div class="aud-stat"><span data-icon="trending-up"></span> $1.5k–$5k patient LTV</div>
+          </article>
+          <article class="aud-card reveal reveal-delay-1">
+            <div class="aud-icon"><span data-icon="sparkles"></span></div>
+            <h3>Med spas &amp; aesthetics</h3>
+            <p>High-intent clients compare before they book. Own the answer for the treatments you want to grow.</p>
+            <div class="aud-stat"><span data-icon="trending-up"></span> High-margin repeat visits</div>
+          </article>
+          <article class="aud-card reveal reveal-delay-2">
+            <div class="aud-icon"><span data-icon="wrench"></span></div>
+            <h3>Home services</h3>
+            <p>Emergency jobs go to the first trusted name. Make sure AI knows your service area and your reviews.</p>
+            <div class="aud-stat"><span data-icon="trending-up"></span> $500+ average job</div>
+          </article>
+          <article class="aud-card reveal reveal-delay-3">
+            <div class="aud-icon"><span data-icon="scale"></span></div>
+            <h3>Law firms</h3>
+            <p>AI is the new referral. Get named before the first consultation — with the facts and credentials that earn trust.</p>
+            <div class="aud-stat"><span data-icon="trending-up"></span> $2k+ average case</div>
+          </article>
+          <article class="aud-card reveal reveal-delay-4">
+            <div class="aud-icon"><span data-icon="users"></span></div>
+            <h3>Agencies</h3>
+            <p>Add AI visibility to your retainer without building a new service. White-label reports, client portals, recurring margin.</p>
+            <div class="aud-stat"><span data-icon="trending-up"></span> 30% partner margin</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <div class="eyebrow">The difference</div>
+            <h2 class="display h2">A score is not a strategy.</h2>
+          </div>
+          <div class="sec-head-aside">
+            <p>SEO suites tell you where you rank. AI trackers tell you if you're mentioned. Shortlist tells you what to do about it.</p>
+          </div>
+        </div>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>What you need</th>
+                <th>Shortlist</th>
+                <th>SEO suites</th>
+                <th>AI trackers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tracks AI answers across 4+ engines</td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="no">Partial</span></td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+              </tr>
+              <tr>
+                <td>Audits the trust signals AI reads</td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="no">Partial</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>Generates the fixes: pages, schema, reviews</td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>Publishes to your site or Google profile</td>
+                <td><span class="yes"><span data-icon="check"></span> Done-with-you</span></td>
+                <td><span class="no">Partial</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>Local + vertical playbooks</td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="no">Partial</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>AI referral analytics in GA4</td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="no">Partial</span></td>
+              </tr>
+              <tr>
+                <td>Entry price</td>
+                <td><span class="price">$49/mo</span></td>
+                <td><span class="price">$99+/mo</span></td>
+                <td><span class="price">$95+/mo</span></td>
+              </tr>
+              <tr>
+                <td>White-label agency plan</td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="yes"><span data-icon="check"></span> Yes</span></td>
+                <td><span class="no">Partial</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:10.5px;color:var(--muted);margin-top:14px;line-height:1.5">Based on public pricing and features as of November 2026. SEO suites include BrightLocal and Semrush; AI trackers include Otterly, Peec AI and Profound. Features vary by plan.</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="pricing-head">
+          <div class="eyebrow">Pricing</div>
+          <h2 class="display h2">Start free. Pay when it works.</h2>
+          <p>Most AI trackers start at $95/month and stop at the dashboard. Shortlist starts at $49 and helps you fix the answer.</p>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button class="active" data-billing="monthly">Monthly</button>
+            <button data-billing="annual">Annual <span class="save">save 20%</span></button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="price-name">Free scan</div>
+            <div class="price-amount"><span class="currency">$</span><span class="num" data-monthly="0" data-annual="0">0</span><span class="per">forever</span></div>
+            <div class="price-desc">See where you stand before you pay anything.</div>
+            <a class="btn btn-ghost btn-block" href="audit.html">Run free scan</a>
+            <ul class="price-features">
+              <li><span data-icon="check"></span> 1 location</li>
+              <li><span data-icon="check"></span> 10 buyer prompts</li>
+              <li><span data-icon="check"></span> 3 AI engines</li>
+              <li><span data-icon="check"></span> Shortlist score</li>
+              <li><span data-icon="check"></span> Top 3 gaps</li>
+            </ul>
+          </article>
+
+          <article class="price-card reveal reveal-delay-1">
+            <div class="price-name">Starter</div>
+            <div class="price-amount"><span class="currency">$</span><span class="num" data-monthly="49" data-annual="39">49</span><span class="per">/ month</span></div>
+            <div class="price-desc">For one local business that wants to get on the list.</div>
+            <a class="btn btn-dark btn-block" href="audit.html">Start 14-day trial</a>
+            <ul class="price-features">
+              <li><span data-icon="check"></span> 1 location · 25 prompts</li>
+              <li><span data-icon="check"></span> 4 AI engines, weekly</li>
+              <li><span data-icon="check"></span> Trust Graph audit</li>
+              <li><span data-icon="check"></span> 3 competitors tracked</li>
+              <li><span data-icon="check"></span> 90-day fix plan</li>
+              <li><span data-icon="check"></span> Email alerts</li>
+            </ul>
+          </article>
+
+          <article class="price-card popular reveal reveal-delay-2">
+            <div class="popular-badge">Most popular</div>
+            <div class="price-name">Growth</div>
+            <div class="price-amount"><span class="currency">$</span><span class="num" data-monthly="129" data-annual="103">129</span><span class="per">/ month</span></div>
+            <div class="price-desc">For businesses ready to win the AI answer.</div>
+            <a class="btn btn-primary btn-block" href="audit.html">Start 14-day trial</a>
+            <ul class="price-features">
+              <li><span data-icon="check"></span> 1 location · 100 prompts</li>
+              <li><span data-icon="check"></span> 5 AI engines, daily</li>
+              <li><span data-icon="check"></span> 10 competitors tracked</li>
+              <li><span data-icon="check"></span> AI content briefs + drafts</li>
+              <li><span data-icon="check"></span> Review velocity tracker</li>
+              <li><span data-icon="check"></span> GA4 AI referral analytics</li>
+              <li><span data-icon="check"></span> White-label PDF reports</li>
+            </ul>
+          </article>
+
+          <article class="price-card reveal reveal-delay-3">
+            <div class="price-name">Agency</div>
+            <div class="price-amount"><span class="currency">$</span><span class="num" data-monthly="299" data-annual="239">299</span><span class="per">/ month</span></div>
+            <div class="price-desc">For agencies and multi-location teams.</div>
+            <a class="btn btn-dark btn-block" href="#pilot">Talk to us</a>
+            <ul class="price-features">
+              <li><span data-icon="check"></span> 10 locations included</li>
+              <li><span data-icon="check"></span> 250 prompts per location</li>
+              <li><span data-icon="check"></span> Full white-label + client portal</li>
+              <li><span data-icon="check"></span> 30% recurring partner margin</li>
+              <li><span data-icon="check"></span> Priority support + API</li>
+              <li><span data-icon="check"></span> Onboarding workshop</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pricing-note">
+          <span><span data-icon="check"></span> 14-day free trial, no card</span>
+          <span><span data-icon="check"></span> 30-day money-back guarantee</span>
+          <span><span data-icon="check"></span> Cancel anytime</span>
+          <span><span data-icon="check"></span> Done-for-you setup from $499</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILOT -->
+    <section class="section pilot" id="pilot">
+      <div class="container pilot-inner">
+        <div>
+          <div class="eyebrow">Design partner program</div>
+          <h2 class="display">20 businesses. 6 months. 50% off.</h2>
+          <p>We're building Shortlist with a small group of local businesses and agencies. Get a done-for-you first fix, weekly scans, and direct access to the team.</p>
+          <ul class="pilot-list">
+            <li><span data-icon="check"></span> 50% off for 6 months</li>
+            <li><span data-icon="check"></span> Done-for-you first fix</li>
+            <li><span data-icon="check"></span> Weekly strategy call</li>
+            <li><span data-icon="check"></span> Lock in founder pricing</li>
+          </ul>
+        </div>
+        <div class="pilot-card">
+          <h3>Apply for a pilot</h3>
+          <p>Tell us about the business. We'll send your scan and a first fix plan within 24 hours.</p>
+          <form id="pilotForm">
+            <div class="field">
+              <label for="pilotBusiness">Business name</label>
+              <input id="pilotBusiness" name="business" type="text" placeholder="Glow Med Spa" required>
+            </div>
+            <div class="field">
+              <label for="pilotWebsite">Website</label>
+              <input id="pilotWebsite" name="website" type="url" placeholder="https://glowmedspa.com" required>
+            </div>
+            <div class="field">
+              <label for="pilotEmail">Work email</label>
+              <input id="pilotEmail" name="email" type="email" placeholder="you@business.com" required>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Apply for a pilot <span data-icon="arrow-right"></span></button>
+            <div class="fine">Demo form — no data is sent. By applying you agree to a 15-minute intro call.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-left">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="display h2">Questions,<br>answered.</h2>
+          <p>Everything you need to know before you run your first scan. Still curious? <a href="mailto:hello@shortlist.ai" style="text-decoration:underline">Talk to us.</a></p>
+          <a class="btn btn-light" href="audit.html">Run my free scan <span data-icon="arrow-right"></span></a>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How is Shortlist different from SEO? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">SEO tracks where you rank in a list of links. Shortlist tracks whether AI names you inside the answer itself — a different surface with a much shorter list. The signals overlap, but ranking #1 on Google does not guarantee an AI recommendation. Shortlist audits both the AI answer and the trust signals behind it.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Which AI engines do you track? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">ChatGPT, Google AI Overviews, Google AI Mode, Gemini and Perplexity on Growth and Agency plans. Starter includes four engines. We use official APIs and web-grounded answers, so the data is a consistent proxy for what a real buyer sees. AI answers are non-deterministic, so we run multiple prompts and report patterns, not a single lucky snapshot.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How does the Shortlist Score work? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">The score combines four signals: mention rate (how often you appear), prominence (first name vs. buried), share of voice (you vs. competitors named in the same answers), and consistency (whether you show up across repeated prompts). A business named first, consistently, scores in the 80s–90s. Most businesses that haven't done AI visibility work land between 20 and 50.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can you guarantee AI will recommend me? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">No one can honestly guarantee a specific AI answer — the models change, and so do competitors. What we guarantee is a measurable process: a baseline scan, a prioritized fix plan, weekly tracking and a clear view of what moved. Our pilot includes a 90-day improvement target based on your starting score.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Do you publish the fixes for me? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">Yes, optionally. Growth and Agency plans include AI-drafted service pages, FAQs, schema and review request scripts you can publish yourself. Done-for-you setup is available from $499 and includes publishing to WordPress, Webflow, Shopify or your Google Business Profile, with your approval.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How long until I see results? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">Most businesses see their first measurable movement in 4–8 weeks after fixing profile accuracy, review signals and the most obvious content gaps. Competitive categories take longer. The score is a leading indicator; AI referral traffic in GA4 is the business outcome.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Is this only for U.S. businesses? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">No. Shortlist is built for local businesses anywhere AI assistants answer local questions. We localize prompts by city and language, with English and Arabic available at launch and more languages on the roadmap. Pricing is in USD; local payment methods are supported at checkout.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Do you work with agencies? <span data-icon="plus"></span></button>
+            <div class="faq-a"><div class="faq-a-inner">Yes — agencies are our favorite channel. The Agency plan includes 10 locations, white-label reports, a client portal and 30% recurring partner margin. We'll help you run a free market scan for a prospect and build the pitch. <a href="#pilot" style="text-decoration:underline">Apply here.</a></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <div class="container">
+        <div class="eyebrow">The list is being written</div>
+        <h2 class="display h2">Your competitors are already on it.</h2>
+        <p>Run a free scan and see the exact questions where AI recommends someone else — and what it will take to get on the list.</p>
+        <div class="final-ctas">
+          <a class="btn btn-primary btn-lg" href="audit.html">Run my free AI scan <span data-icon="arrow-right"></span></a>
+          <a class="btn btn-ghost btn-lg" href="mailto:hello@shortlist.ai">Talk to us</a>
+        </div>
+        <div class="final-note">No card · 60 seconds · Sample data in this demo</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="brand-mark" data-icon="list-check"></span><span>shortlist<span class="brand-dot">.</span></span></a>
+          <p>Be the business AI recommends. AI visibility and trust signals for local businesses that live on reputation.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+            <a href="#" aria-label="X"><span data-icon="x-social"></span></a>
+            <a href="#" aria-label="Instagram"><span data-icon="instagram"></span></a>
+            <a href="mailto:hello@shortlist.ai" aria-label="Email"><span data-icon="mail"></span></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#how">How it works</a>
+          <a href="app.html">Live demo</a>
+          <a href="#pricing">Pricing</a>
+          <a href="audit.html">Free AI scan</a>
+          <a href="#agencies">For agencies</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#why">Why now</a>
+          <a href="#pilot">Design partners</a>
+          <a href="mailto:hello@shortlist.ai">Contact</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="docs/01-research.md">Research</a>
+          <a href="docs/03-marketing-plan.md">Marketing plan</a>
+          <a href="#faq">FAQ</a>
+          <a href="ar.html">العربية</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Shortlist. A concept product built for demonstration. Sample data is used throughout the demo.<br>Sources: BrightLocal LCRS 2026, SOCi 2026 Local Visibility Index, OpenAI, Google.</p>
+        <a class="lang" href="ar.html">English / العربية</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

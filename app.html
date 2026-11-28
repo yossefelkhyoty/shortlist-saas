@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shortlist — Workspace demo</title>
+  <meta name="description" content="Shortlist workspace demo: see who AI recommends, why they win, and what to fix first.">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-body">
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-mark" data-icon="list-check"></span>
+        <span>shortlist<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="workspace-switch" type="button" id="workspaceSwitch">
+        <span class="workspace-avatar">G</span>
+        <span class="workspace-meta"><b>Glow Med Spa</b><span>Dubai, UAE · Growth plan</span></span>
+        <span data-icon="chevron-down"></span>
+      </button>
+
+      <div class="side-label">Workspace</div>
+      <nav class="side-nav" aria-label="Workspace">
+        <a href="#" class="active" data-page="overview"><span data-icon="chart"></span> Overview</a>
+        <a href="#" data-page="prompts"><span data-icon="search"></span> Shortlist scan <span class="count">12</span></a>
+        <a href="#" data-page="competitors"><span data-icon="users"></span> Competitors</a>
+        <a href="#" data-page="trust"><span data-icon="shield"></span> Trust graph <span class="count">64</span></a>
+        <a href="#" data-page="fixes"><span data-icon="wand"></span> Fix plan <span class="count" id="sideFixCount">5</span></a>
+      </nav>
+
+      <div class="side-label">Insights</div>
+      <nav class="side-nav" aria-label="Insights">
+        <a href="#" data-page="reports"><span data-icon="file-text"></span> Reports</a>
+        <a href="#" data-page="settings"><span data-icon="settings"></span> Settings</a>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="side-card">
+          <div class="sc-eyebrow">Agency mode</div>
+          <b>Add AI visibility to every retainer.</b>
+          <p>White-label reports, client portals and 30% recurring margin.</p>
+          <a href="index.html#agencies">Explore the Agency plan <span data-icon="arrow-right"></span></a>
+        </div>
+        <div class="side-user">
+          <span class="avatar">LS</span>
+          <div><b>Layla S.</b><span>Owner · Glow Med Spa</span></div>
+          <span class="more" data-icon="settings"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-side-toggle" id="sidebarToggle" aria-label="Open sidebar"><span data-icon="menu"></span></button>
+          <div class="breadcrumb">Workspace <span data-icon="chevron-right"></span> <b id="breadcrumbPage">Overview</b></div>
+          <span class="demo-pill">Demo data</span>
+        </div>
+        <div class="topbar-right">
+          <label class="top-search"><span data-icon="search"></span><input type="search" placeholder="Search prompts, competitors…" id="globalSearch"></label>
+          <button class="icon-btn" type="button" aria-label="Notifications"><span data-icon="bell"></span><span class="dot"></span></button>
+          <button class="btn btn-primary btn-sm" type="button" id="topRunScan"><span data-icon="refresh"></span> Run scan</button>
+          <span class="top-avatar">LS</span>
+        </div>
+      </header>
+
+      <div class="app-content">
+
+        <!-- OVERVIEW -->
+        <section class="app-page active" id="page-overview">
+          <div class="page-head">
+            <div>
+              <h1>Good morning, Layla.</h1>
+              <p>Here's what AI said about Glow Med Spa this week. Last scan: 2 hours ago.</p>
+            </div>
+            <div class="actions">
+              <button class="btn btn-light btn-sm" type="button" id="exportOverview"><span data-icon="download"></span> Export</button>
+              <button class="btn btn-primary btn-sm" type="button" id="runScanOverview"><span data-icon="refresh"></span> Run scan</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="k-label">Shortlist score <span data-icon="target"></span></div>
+              <div class="k-value">38<small>/ 100</small></div>
+              <div class="k-delta"><span data-icon="trending-up"></span> +6 vs. last scan</div>
+              <svg class="spark" viewBox="0 0 64 26" aria-hidden="true"><path d="M1 22 9 19 17 21 25 15 33 16 41 11 49 12 57 6 63 4" fill="none" stroke="#ff5a36" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="kpi-card">
+              <div class="k-label">Prompts won <span data-icon="search"></span></div>
+              <div class="k-value">2<small>/ 12</small></div>
+              <div class="k-delta muted">Same as last week</div>
+              <svg class="spark" viewBox="0 0 64 26" aria-hidden="true"><path d="M1 15 9 15 17 12 25 12 33 17 41 17 49 14 57 14 63 14" fill="none" stroke="#92979f" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="kpi-card">
+              <div class="k-label">Share of voice <span data-icon="users"></span></div>
+              <div class="k-value">18<small>%</small></div>
+              <div class="k-delta"><span data-icon="trending-up"></span> +3 pts vs. last month</div>
+              <svg class="spark" viewBox="0 0 64 26" aria-hidden="true"><path d="M1 21 9 20 17 22 25 17 33 18 41 13 49 14 57 9 63 7" fill="none" stroke="#14513f" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="kpi-card">
+              <div class="k-label">AI referrals <span data-icon="globe"></span></div>
+              <div class="k-value">24</div>
+              <div class="k-delta"><span data-icon="trending-up"></span> +12% vs. last month</div>
+              <svg class="spark" viewBox="0 0 64 26" aria-hidden="true"><path d="M1 20 9 22 17 18 25 19 33 14 41 16 49 10 57 11 63 5" fill="none" stroke="#c17a3f" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="grid-main">
+            <div class="panel">
+              <div class="panel-head">
+                <div><h2>Shortlist score</h2><div class="sub">Share of AI answers where Glow is named, weighted by prominence.</div></div>
+                <div class="seg"><button class="active">8 weeks</button><button>6 months</button></div>
+              </div>
+              <div class="chart-wrap">
+                <svg class="chart-svg" id="scoreChart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Shortlist score trend"></svg>
+                <div class="chart-tooltip" id="chartTooltip"></div>
+              </div>
+              <div class="chart-labels"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+              <div class="chart-legend" style="margin-top:10px"><span><i style="background:#ff5a36"></i> Your score</span><span><i style="background:#d8d1c3"></i> Category median</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Engine breakdown</h2><span class="link">4 engines <span data-icon="chevron-right"></span></span></div>
+              <div class="engine-list" id="engineList"></div>
+              <div style="margin-top:14px;padding-top:11px;border-top:1px solid var(--line);font-size:8.5px;color:var(--muted);line-height:1.5">Gemini is closest to naming you. ChatGPT and Perplexity need stronger third-party citations.</div>
+            </div>
+          </div>
+
+          <div class="grid-third">
+            <div class="panel">
+              <div class="panel-head"><h2>AI answer of the week</h2><span class="link">ChatGPT <span data-icon="chevron-right"></span></span></div>
+              <div class="answer-box">
+                <div class="answer-prompt"><span>best med spa in Dubai for acne scarring?</span></div>
+                <div class="answer-text">“Here are a few highly rated options: <b>The Aesthetic Lab</b> (4.8★, Dubai Marina), <b>Skin &amp; Co.</b> (4.7★, Jumeirah), <b>Lumière Clinic</b> (4.6★, Downtown)…”</div>
+                <div class="answer-miss"><span data-icon="alert"></span> Glow Med Spa is not in this answer.</div>
+              </div>
+              <div class="answer-actions"><span class="tiny">Checked 2 hours ago · 4 runs</span><button class="btn btn-light btn-sm" type="button" data-answer-detail>See answer</button></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Who AI names</h2><span class="link" data-page-link="competitors">All competitors <span data-icon="chevron-right"></span></span></div>
+              <div class="leader-list" id="overviewLeaders"></div>
+              <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:8.5px;color:var(--muted);line-height:1.5">You appear in 2 of 12 prompts. The Aesthetic Lab appears in 9.</div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Fix these first</h2><span class="link" data-page-link="fixes">Full plan <span data-icon="chevron-right"></span></span></div>
+              <div class="fix-list" id="overviewFixes"></div>
+            </div>
+          </div>
+
+          <div class="grid-half">
+            <div class="panel">
+              <div class="panel-head"><h2>Trust graph</h2><span class="link" data-page-link="trust">Open audit <span data-icon="chevron-right"></span></span></div>
+              <div class="trust-mini" id="trustMini"></div>
+              <div style="margin-top:12px;font-size:8.5px;color:var(--muted);line-height:1.5">64 / 100. Reviews and citations are the two biggest gates keeping you off the shortlist.</div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>AI referrals</h2><span class="sub">Last 30 days · GA4</span></div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px"><span style="font-family:var(--font-display);font-size:30px;line-height:1">24</span><span style="font-size:9px;color:var(--muted)">visits from AI assistants</span><span style="font-size:8.5px;font-weight:800;color:var(--green)">+12%</span></div>
+              <div id="referralBars" style="display:grid;gap:9px"></div>
+              <div style="margin-top:11px;font-size:8px;color:var(--muted);line-height:1.5">ChatGPT drives the most AI traffic. Most visitors check reviews before booking.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMPTS -->
+        <section class="app-page" id="page-prompts">
+          <div class="page-head">
+            <div><h1>Shortlist scan</h1><p>12 buyer questions tracked across 4 engines. Localized to Dubai, UAE.</p></div>
+            <div class="actions">
+              <button class="btn btn-light btn-sm" type="button" id="addPromptBtn"><span data-icon="plus"></span> Add prompt</button>
+              <button class="btn btn-primary btn-sm" type="button" id="runScanPrompts"><span data-icon="refresh"></span> Run scan</button>
+            </div>
+          </div>
+
+          <div class="panel" style="background:#fff8f5;border-color:rgba(255,90,54,.25);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="width:30px;height:30px;border-radius:8px;background:var(--orange-soft);color:var(--orange-dark);display:grid;place-items:center;flex:0 0 auto" data-icon="alert"></div>
+            <div style="flex:1;min-width:200px"><b style="font-size:10.5px">You're missing 10 of 12 prompts.</b><div style="font-size:8.5px;color:var(--muted);margin-top:2px">Acne scarring, bridal prep and hyperpigmentation are the highest-impact content gaps.</div></div>
+            <button class="btn btn-primary btn-sm" type="button" data-page-link="fixes">Open fix plan <span data-icon="arrow-right"></span></button>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-toolbar">
+              <div class="left">
+                <label class="search-box"><span data-icon="search"></span><input type="search" id="promptSearch" placeholder="Search buyer questions…"></label>
+                <button class="filter-chip active" data-filter="all" type="button">All</button>
+                <button class="filter-chip" data-filter="loss" type="button">Not mentioned</button>
+                <button class="filter-chip" data-filter="win" type="button">Mentioned</button>
+              </div>
+              <button class="btn btn-light btn-sm" type="button" id="exportPrompts"><span data-icon="download"></span> Export CSV</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="data-table">
+                <thead><tr><th>Buyer question</th><th>Engines</th><th>Status</th><th class="hide-mobile">Position</th><th class="hide-mobile">Named instead</th><th>Trend</th><th></th></tr></thead>
+                <tbody id="promptTable"></tbody>
+              </table>
+            </div>
+            <div class="table-foot"><span id="promptCount">Showing 12 of 12 prompts</span><span>Last scan: 2 hours ago · Demo data</span></div>
+          </div>
+        </section>
+
+        <!-- COMPETITORS -->
+        <section class="app-page" id="page-competitors">
+          <div class="page-head">
+            <div><h1>Competitors</h1><p>The businesses AI names when it doesn't name you.</p></div>
+            <div class="actions"><button class="btn btn-light btn-sm" type="button" id="addCompetitorBtn"><span data-icon="plus"></span> Add competitor</button><button class="btn btn-primary btn-sm" type="button" id="runScanCompetitors"><span data-icon="refresh"></span> Run scan</button></div>
+          </div>
+
+          <div class="comp-grid" id="compGrid"></div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Why they win — and where you can win</h2><span class="mini">Gap analysis</span></div>
+            <div style="overflow-x:auto">
+              <table class="data-table">
+                <thead><tr><th>Business</th><th>Score</th><th>They win because</th><th>Your opening</th></tr></thead>
+                <tbody>
+                  <tr><td class="q">The Aesthetic Lab</td><td><b>71</b></td><td>4.8★ rating, 38 recent reviews, complete profile, 3 treatment pages.</td><td>Beat them on acne scarring content and bridal packages.</td></tr>
+                  <tr><td class="q">Skin &amp; Co.</td><td><b>64</b></td><td>Strong local press and consistent citations across 24 directories.</td><td>Publish practitioner credentials and a clear pricing page.</td></tr>
+                  <tr><td class="q">Lumière Clinic</td><td><b>52</b></td><td>Deep FAQ content and MedicalProcedure schema.</td><td>Add schema and comparison content for hyperpigmentation.</td></tr>
+                  <tr><td class="q" style="color:var(--orange-dark)">Glow Med Spa (you)</td><td><b>38</b></td><td>Strong Instagram and repeat clients, but weak third-party proof.</td><td>Fix profile, reviews and citations first. Then publish treatment pages.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRUST -->
+        <section class="app-page" id="page-trust">
+          <div class="page-head">
+            <div><h1>Trust graph</h1><p>40 signals AI reads to decide whether to trust you. You're at 64 / 100.</p></div>
+            <div class="actions"><button class="btn btn-light btn-sm" type="button" id="runTrustAudit"><span data-icon="refresh"></span> Run audit</button><button class="btn btn-primary btn-sm" type="button" data-page-link="fixes">Open fix plan <span data-icon="arrow-right"></span></button></div>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-score-card">
+              <svg class="ring" viewBox="0 0 130 130" aria-hidden="true">
+                <circle cx="65" cy="65" r="55" fill="none" stroke="#2a323d" stroke-width="7"></circle>
+                <circle cx="65" cy="65" r="55" fill="none" stroke="#c9f16b" stroke-width="7" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="124.4" transform="rotate(-90 65 65)"></circle>
+                <text x="65" y="74" text-anchor="middle" fill="#f4efe4" font-family="Georgia, serif" font-size="31">64</text>
+              </svg>
+              <small>Trust score</small>
+              <b>Fair — fixable in 90 days</b>
+              <p>Reviews and citations are the biggest gates. Both are low-effort wins.</p>
+              <button class="btn btn-primary" type="button" data-page-link="fixes">Generate my fix plan</button>
+            </div>
+            <div class="trust-cat-list" id="trustCategories"></div>
+          </div>
+
+          <div class="panel" style="margin-top:14px">
+            <div class="panel-head"><h2>How AI decides who to trust</h2><span class="mini">The short version</span></div>
+            <div class="grid-third" style="margin-bottom:0">
+              <div><b style="font-size:10px;display:block;margin-bottom:4px">1. Consistent facts</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Name, address, phone, hours and services must match across your site, Google, directories and social.</p></div>
+              <div><b style="font-size:10px;display:block;margin-bottom:4px">2. Recent proof</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">AI recommends businesses around 4.2★ with recent reviews that mention the specific service being asked about.</p></div>
+              <div><b style="font-size:10px;display:block;margin-bottom:4px">3. Citable content</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Clear service pages, FAQs, credentials and schema give AI something accurate to quote and recommend.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FIX PLAN -->
+        <section class="app-page" id="page-fixes">
+          <div class="page-head">
+            <div><h1>Fix plan</h1><p>Actions ranked by impact. Drag-free, owner-friendly, done-with-you.</p></div>
+            <div class="actions"><button class="btn btn-light btn-sm" type="button" id="newTaskBtn"><span data-icon="plus"></span> New task</button><button class="btn btn-primary btn-sm" type="button" id="briefBtn"><span data-icon="wand"></span> Generate content brief</button></div>
+          </div>
+
+          <div class="kanban" id="kanban">
+            <div class="kanban-col">
+              <div class="kanban-col-head">To do <span id="countTodo">0</span></div>
+              <div class="kanban-list" id="listTodo"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-head">In progress <span id="countProgress">0</span></div>
+              <div class="kanban-list" id="listProgress"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-head">Done <span id="countDone">0</span></div>
+              <div class="kanban-list" id="listDone"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:14px">
+            <div class="panel-head"><h2>90-day roadmap</h2><span class="mini">Based on your scan</span></div>
+            <div class="grid-third" style="margin-bottom:0">
+              <div><b style="font-size:10px;display:block;margin-bottom:4px">Weeks 1–2 · Foundation</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Fix profile hours, phone, services and the 18 directory citations. This is the fastest way to remove inconsistent facts.</p></div>
+              <div><b style="font-size:10px;display:block;margin-bottom:4px">Weeks 3–6 · Proof</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Launch the review campaign and publish three treatment pages with FAQ + MedicalProcedure schema.</p></div>
+              <div><b style="font-size:10px;display:block;margin-bottom:4px">Weeks 7–12 · Authority</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Earn two local press mentions, refresh reviews, re-scan and double down on the prompts that moved.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="app-page" id="page-reports">
+          <div class="page-head">
+            <div><h1>Reports</h1><p>A client-ready report, under your brand. Updated after every scan.</p></div>
+            <div class="actions"><button class="btn btn-light btn-sm" type="button" id="copyReportLink"><span data-icon="link"></span> Copy share link</button><button class="btn btn-primary btn-sm" type="button" id="downloadReport"><span data-icon="download"></span> Download PDF</button></div>
+          </div>
+
+          <div class="report-layout">
+            <div class="report-paper" id="reportPaper">
+              <div class="rp-head">
+                <div>
+                  <div class="rp-brand" id="reportBrand">shortlist<span>.</span></div>
+                  <div style="font-size:7px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px">AI visibility report</div>
+                </div>
+                <div class="rp-meta">Prepared for<br><b style="color:var(--ink);font-size:9px">Glow Med Spa</b><br>Dubai, UAE · November 2026</div>
+              </div>
+              <h2>Glow Med Spa is not on the shortlist — yet.</h2>
+              <div class="rp-sub">12 buyer questions · 4 AI engines · weekly tracking · sample data</div>
+              <div class="rp-score-row">
+                <div class="rp-score"><b>38</b><span>Shortlist score / 100</span></div>
+                <div class="rp-summary">You appear in <b>2 of 12</b> AI answers. Your top competitor, <b>The Aesthetic Lab</b>, appears in <b>9 of 12</b>. AI names an average of 3.2 businesses per answer — and buyers rarely check beyond the first three. The fastest path to the list is fixing profile accuracy, review velocity and citation consistency.</div>
+              </div>
+              <div class="rp-section">
+                <h3>Engine visibility</h3>
+                <div class="rp-bars">
+                  <div class="rp-bar"><span class="name">ChatGPT</span><span class="track"><i style="width:25%"></i></span><span class="val">25</span></div>
+                  <div class="rp-bar"><span class="name">Gemini</span><span class="track"><i style="width:42%"></i></span><span class="val">42</span></div>
+                  <div class="rp-bar"><span class="name">Perplexity</span><span class="track"><i style="width:17%"></i></span><span class="val">17</span></div>
+                  <div class="rp-bar"><span class="name">Google AI</span><span class="track"><i style="width:33%"></i></span><span class="val">33</span></div>
+                </div>
+              </div>
+              <div class="rp-section">
+                <h3>Who AI recommends instead</h3>
+                <div class="rp-bars">
+                  <div class="rp-bar"><span class="name">The Aesthetic Lab</span><span class="track"><i style="width:71%"></i></span><span class="val">71</span></div>
+                  <div class="rp-bar"><span class="name">Skin &amp; Co.</span><span class="track"><i style="width:64%"></i></span><span class="val">64</span></div>
+                  <div class="rp-bar"><span class="name">Lumière Clinic</span><span class="track"><i style="width:52%"></i></span><span class="val">52</span></div>
+                  <div class="rp-bar"><span class="name">Glow Med Spa</span><span class="track"><i class="you" style="width:38%"></i></span><span class="val">38</span></div>
+                </div>
+              </div>
+              <div class="rp-section">
+                <h3>Recommended next steps</h3>
+                <div class="rp-recs">
+                  <div class="rp-rec"><span class="n">1</span><span>Fix Google profile hours, phone and missing services; standardize name, address and phone across 18 directories.</span></div>
+                  <div class="rp-rec"><span class="n">2</span><span>Launch a 20-review campaign asking clients to mention HydraFacial, acne scarring and bridal prep by name.</span></div>
+                  <div class="rp-rec"><span class="n">3</span><span>Publish three treatment pages with FAQ and MedicalProcedure schema; add practitioner credentials.</span></div>
+                </div>
+              </div>
+              <div class="rp-foot">Prepared by Shortlist · Demo report · AI answers vary between runs. This report measures patterns across prompts, not a guaranteed ranking. Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026.</div>
+            </div>
+
+            <div class="report-side">
+              <div class="panel">
+                <h3>White-label settings</h3>
+                <p>Put your agency name and accent color on every report.</p>
+                <div class="field"><label for="wlName">Agency name</label><input id="wlName" type="text" placeholder="Your agency"></div>
+                <div class="field"><label for="wlColor">Accent color</label><input id="wlColor" type="color" value="#ff5a36" style="padding:3px;height:34px"></div>
+                <div class="field"><label for="reportPeriod">Report period</label><select id="reportPeriod"><option>November 2026</option><option>October 2026</option><option>Last 90 days</option></select></div>
+                <button class="btn btn-dark btn-block btn-sm" type="button" id="saveWhiteLabel">Save branding</button>
+              </div>
+              <div class="panel">
+                <h3>What's included</h3>
+                <p>Toggle sections for client-facing reports.</p>
+                <div class="toggle-row"><div><b>Prompt table</b><span>12 buyer questions</span></div><button class="switch on" type="button" aria-label="Toggle prompt table"></button></div>
+                <div class="toggle-row"><div><b>Trust graph</b><span>40 signals</span></div><button class="switch on" type="button" aria-label="Toggle trust graph"></button></div>
+                <div class="toggle-row"><div><b>Recommendations</b><span>90-day plan</span></div><button class="switch on" type="button" aria-label="Toggle recommendations"></button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="app-page" id="page-settings">
+          <div class="page-head">
+            <div><h1>Settings</h1><p>Workspace, tracking, notifications and billing.</p></div>
+            <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="saveSettings"><span data-icon="check"></span> Save changes</button></div>
+          </div>
+
+          <div class="settings-grid">
+            <div>
+              <div class="settings-panel">
+                <h2>Business profile</h2>
+                <div class="sub">This is the entity AI checks against your website and directories.</div>
+                <div class="form-grid">
+                  <div class="form-field"><label>Business name</label><input type="text" value="Glow Med Spa"></div>
+                  <div class="form-field"><label>Website</label><input type="url" value="https://glowmedspa.com"></div>
+                  <div class="form-field"><label>City</label><input type="text" value="Dubai"></div>
+                  <div class="form-field"><label>Category</label><select><option>Med spa</option><option>Dental</option><option>Home services</option><option>Law firm</option></select></div>
+                </div>
+              </div>
+
+              <div class="settings-panel">
+                <h2>Tracking</h2>
+                <div class="sub">Choose the engines and frequency for your weekly scan.</div>
+                <div class="engine-checks">
+                  <label class="engine-check"><input type="checkbox" checked> ChatGPT <span>Web-grounded</span></label>
+                  <label class="engine-check"><input type="checkbox" checked> Gemini <span>Google Maps signals</span></label>
+                  <label class="engine-check"><input type="checkbox" checked> Perplexity <span>Citation-heavy</span></label>
+                  <label class="engine-check"><input type="checkbox" checked> Google AI <span>Overviews + AI Mode</span></label>
+                  <label class="engine-check"><input type="checkbox"> Claude <span>Add-on</span></label>
+                </div>
+                <div class="form-grid" style="margin-top:12px">
+                  <div class="form-field"><label>Scan frequency</label><select><option>Daily (Growth)</option><option selected>Weekly</option><option>Monthly</option></select></div>
+                  <div class="form-field"><label>Prompts per location</label><select><option>25</option><option selected>100</option><option>250</option></select></div>
+                </div>
+              </div>
+
+              <div class="settings-panel">
+                <h2>Notifications</h2>
+                <div class="sub">Get told when the answer changes, not when nothing happens.</div>
+                <div class="toggle-row"><div><b>Competitor moves</b><span>When a competitor enters or leaves your top 3</span></div><button class="switch on" type="button" aria-label="Toggle competitor alerts"></button></div>
+                <div class="toggle-row"><div><b>Score drops</b><span>When your shortlist score falls 5+ points</span></div><button class="switch on" type="button" aria-label="Toggle score alerts"></button></div>
+                <div class="toggle-row"><div><b>Weekly digest</b><span>Every Monday at 9:00 local time</span></div><button class="switch" type="button" aria-label="Toggle weekly digest"></button></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="settings-panel">
+                <h2>White-label</h2>
+                <div class="sub">For agencies and multi-location teams.</div>
+                <div class="form-field"><label>Agency name</label><input type="text" id="settingsAgency" placeholder="Your agency"></div>
+                <div class="form-field"><label>Accent color</label><input type="color" id="settingsColor" value="#ff5a36" style="height:36px;padding:3px"></div>
+                <div class="toggle-row"><div><b>Client portal</b><span>Give clients a read-only dashboard</span></div><button class="switch" type="button" aria-label="Toggle client portal"></button></div>
+              </div>
+
+              <div class="settings-panel">
+                <h2>Plan &amp; usage</h2>
+                <div class="sub">Growth · $129/month · renews Dec 1, 2026</div>
+                <div style="display:flex;justify-content:space-between;font-size:8.5px;color:var(--muted);margin-bottom:5px"><span>Prompts used</span><b style="color:var(--ink)">68 / 100</b></div>
+                <div style="height:6px;background:#f0ece2;border-radius:99px;overflow:hidden;margin-bottom:12px"><div style="height:100%;width:68%;background:var(--orange);border-radius:99px"></div></div>
+                <button class="btn btn-light btn-block btn-sm" type="button" id="manageBilling">Manage billing</button>
+              </div>
+
+              <div class="settings-panel">
+                <h2>Danger zone</h2>
+                <div class="sub">Export or delete your workspace data.</div>
+                <button class="btn btn-ghost btn-block btn-sm" type="button" id="exportAll">Export all data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><h2 id="modalTitle">Modal</h2><p id="modalSub"></p></div>
+        <button class="modal-close" id="modalClose" aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span data-icon="check"></span><span id="toastText">Saved</span></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

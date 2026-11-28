@@ -1,0 +1,39 @@
+# Confidential strategy, research and internal playbook documents
+saas_blueprint_and_playbook.md
+*.blueprint.md
+*playbook*.md
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Local runtime data & database files
+data/
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test artifacts & screenshots
+qa-test.png
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor configs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
