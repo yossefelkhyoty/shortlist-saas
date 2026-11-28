@@ -188,6 +188,7 @@ function evaluateBusiness(params) {
     schemaCode: JSON.stringify(schemaObj, null, 2),
     engines: [
       { name: 'ChatGPT', score: Math.round(score * 0.7), wins: Math.floor(promptsWon * 0.8), color: '#10a37f', note: 'Web & citations grounding' },
+      { name: 'Claude', score: Math.round(score * 0.75), wins: Math.floor(promptsWon * 0.75), color: '#d97757', note: 'Entity grounding & reasoning' },
       { name: 'Gemini', score: Math.round(score * 1.1), wins: promptsWon, color: '#4285f4', note: 'Google Maps & Local Graph' },
       { name: 'Perplexity', score: Math.round(score * 0.6), wins: Math.floor(promptsWon * 0.5), color: '#20b8cd', note: 'High authority citations' },
       { name: 'Google AI', score: Math.round(score * 0.9), wins: Math.floor(promptsWon * 0.9), color: '#ea4335', note: 'AI Overviews & local snippets' }

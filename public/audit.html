@@ -18,9 +18,10 @@
         <span class="brand-mark" data-icon="list-check"></span>
         <span>shortlist<span class="brand-dot">.</span></span>
       </a>
-      <div style="display:flex;align-items:center;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button type="button" class="lang-pill" id="auditLangBtn" title="تبديل اللغة / Switch Language"><span data-icon="globe"></span> <b id="auditLangLabel">العربية</b></button>
         <span class="demo-pill">Interactive demo</span>
-        <a class="back" href="index.html"><span data-icon="arrow-right" style="transform:scaleX(-1)"></span> Back to site</a>
+        <a class="back" id="auditBackLink" href="index.html"><span data-icon="arrow-right" style="transform:scaleX(-1)"></span> Back to site</a>
       </div>
     </div>
   </header>
@@ -143,10 +144,11 @@
           <div class="scan-steps" id="scanSteps">
             <div class="scan-step" data-step="0"><span class="st"></span> Finding the questions buyers ask</div>
             <div class="scan-step" data-step="1"><span class="st"></span> Asking ChatGPT</div>
-            <div class="scan-step" data-step="2"><span class="st"></span> Asking Gemini</div>
-            <div class="scan-step" data-step="3"><span class="st"></span> Asking Perplexity</div>
-            <div class="scan-step" data-step="4"><span class="st"></span> Asking Google AI</div>
-            <div class="scan-step" data-step="5"><span class="st"></span> Auditing trust signals</div>
+            <div class="scan-step" data-step="2"><span class="st"></span> Asking Claude</div>
+            <div class="scan-step" data-step="3"><span class="st"></span> Asking Gemini</div>
+            <div class="scan-step" data-step="4"><span class="st"></span> Asking Perplexity</div>
+            <div class="scan-step" data-step="5"><span class="st"></span> Asking Google AI</div>
+            <div class="scan-step" data-step="6"><span class="st"></span> Auditing trust signals</div>
           </div>
           <div class="scan-bar"><i id="scanBar"></i></div>
           <div style="font-size:9px;color:var(--muted-2);margin-top:14px">Demo scan · sample data · no data is sent</div>

@@ -122,6 +122,34 @@
 .breadcrumb svg { width: 11px; height: 11px; }
 .breadcrumb b { color: var(--ink); }
 .topbar-right { display: flex; align-items: center; gap: 8px; }
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f4efe4;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+.lang-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.lang-pill svg { width: 13px; height: 13px; }
+
+/* Dashboard RTL Support */
+html[dir="rtl"] body.app-body { direction: rtl; font-family: var(--font-arabic, 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif); }
+html[dir="rtl"] .sidebar { border-right: none; border-left: 1px solid rgba(255,255,255,.08); }
+html[dir="rtl"] .breadcrumb svg { transform: scaleX(-1); }
+html[dir="rtl"] .kpi-delta svg { transform: scaleX(-1); }
+html[dir="rtl"] .engine-bar { direction: ltr; }
 .top-search { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; height: 34px; padding: 0 9px; width: 190px; }
 .top-search svg { width: 13px; height: 13px; color: var(--muted); }
 .top-search input { border: 0; outline: 0; background: transparent; font-size: 10.5px; width: 100%; }

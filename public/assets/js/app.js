@@ -33,7 +33,7 @@
 
   const TASK_KEY = 'shortlist_tasks_v1';
   const BRAND_KEY = 'shortlist_brand_v1';
-  const PAGE_TITLES = {
+  const PAGE_TITLES_EN = {
     overview: 'Overview',
     prompts: 'Shortlist scan',
     competitors: 'Competitors',
@@ -42,6 +42,63 @@
     reports: 'Reports',
     settings: 'Settings'
   };
+  const PAGE_TITLES_AR = {
+    overview: 'نظرة عامة',
+    prompts: 'فحص الأسئلة',
+    competitors: 'المنافسين',
+    trust: 'شجرة الثقة',
+    fixes: 'خطة الإصلاح',
+    reports: 'التقارير',
+    settings: 'الإعدادات'
+  };
+  let currentLang = localStorage.getItem('shortlist_lang') || 'en';
+  let PAGE_TITLES = currentLang === 'ar' ? PAGE_TITLES_AR : PAGE_TITLES_EN;
+
+  function applyAppLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('shortlist_lang', lang);
+    PAGE_TITLES = lang === 'ar' ? PAGE_TITLES_AR : PAGE_TITLES_EN;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    const langBtnText = $('#appLangText');
+    if (langBtnText) langBtnText.textContent = lang === 'ar' ? 'English' : 'العربية';
+
+    const navItems = {
+      overview: { en: 'Overview', ar: 'نظرة عامة', icon: 'chart' },
+      prompts: { en: 'Shortlist scan', ar: 'فحص الأسئلة', icon: 'search' },
+      competitors: { en: 'Competitors', ar: 'المنافسين', icon: 'users' },
+      trust: { en: 'Trust graph', ar: 'شجرة الثقة', icon: 'shield' },
+      fixes: { en: 'Fix plan', ar: 'خطة الإصلاح', icon: 'wand' },
+      reports: { en: 'Reports', ar: 'التقارير', icon: 'file-text' },
+      settings: { en: 'Settings', ar: 'الإعدادات', icon: 'settings' }
+    };
+
+    $$('.side-nav a[data-page]').forEach(a => {
+      const page = a.getAttribute('data-page');
+      const item = navItems[page];
+      if (item) {
+        const countSpan = a.querySelector('.count');
+        const countHtml = countSpan ? countSpan.outerHTML : '';
+        a.innerHTML = icon(item.icon) + ' ' + (lang === 'ar' ? item.ar : item.en) + (countHtml ? ' ' + countHtml : '');
+      }
+    });
+
+    const labels = $$('.side-label');
+    if (labels[0]) labels[0].textContent = lang === 'ar' ? 'مساحة العمل' : 'Workspace';
+    if (labels[1]) labels[1].textContent = lang === 'ar' ? 'التحليلات' : 'Insights';
+
+    const topRun = $('#topRunScan');
+    if (topRun) topRun.innerHTML = icon('refresh') + ' ' + (lang === 'ar' ? 'فحص جديد' : 'Run scan');
+
+    const activePage = $('.side-nav a.active');
+    const curKey = activePage ? activePage.getAttribute('data-page') : 'overview';
+    const bTitle = $('#breadcrumbPage');
+    if (bTitle) bTitle.textContent = PAGE_TITLES[curKey] || curKey;
+
+    hydrate();
+  }
   const COMPETITOR_NOTES = {
     'The Aesthetic Lab': '9 of 12 prompts. 4.8★, 38 reviews in 90 days, strong acne and bridal content.',
     'Skin & Co.': '6 of 12 prompts. Local press, consistent citations across 24 directories.',
@@ -1009,6 +1066,16 @@
     }
     const notificationButton = $('.icon-btn[aria-label="Notifications"]');
     if (notificationButton) notificationButton.addEventListener('click', showNotifications);
+
+    // Language switch
+    const appLangBtn = $('#appLangBtn');
+    if (appLangBtn) {
+      appLangBtn.addEventListener('click', () => {
+        applyAppLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        showToast(currentLang === 'ar' ? 'تم تحويل لوحة التحكم للعربية' : 'Switched dashboard to English');
+      });
+    }
+    applyAppLanguage(currentLang);
 
     // Exports
     const exportPrompts = $('#exportPrompts');

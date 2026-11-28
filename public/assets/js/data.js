@@ -17,6 +17,7 @@ window.SHORTLIST_DATA = {
   },
   engines: [
     { name: 'ChatGPT', score: 25, wins: 3, color: '#10a37f', note: 'Web-grounded answers' },
+    { name: 'Claude', score: 28, wins: 3, color: '#d97757', note: 'Entity grounding & reasoning' },
     { name: 'Gemini', score: 42, wins: 5, color: '#4285f4', note: 'Google Maps signals' },
     { name: 'Perplexity', score: 17, wins: 2, color: '#20b8cd', note: 'Citation-heavy answers' },
     { name: 'Google AI', score: 33, wins: 4, color: '#ea4335', note: 'AI Overviews + AI Mode' }

@@ -286,6 +286,138 @@
   if (rescanTop) rescanTop.addEventListener('click', backToForm);
   if (rescanBottom) rescanBottom.addEventListener('click', backToForm);
 
-  // Add icons to the initial view
-  window.hydrateIcons();
+  // Language dictionary & state
+  const I18N = {
+    en: {
+      langBtn: 'العربية',
+      back: 'Back to site',
+      backLink: 'index.html',
+      eyebrow: 'Free AI visibility scan',
+      title: 'Is AI recommending your business?',
+      subtitle: "Enter your business and we'll ask the real questions your customers ask — across ChatGPT, Claude, Gemini, Perplexity and Google AI. You'll see your score, the competitors AI names instead, and the three gaps to fix first.",
+      cardTitle: 'Run your free scan',
+      cardSub: '60 seconds. No card. Built for single-location local businesses.',
+      nameLabel: 'Business name',
+      namePlace: 'e.g. Apex Clinic',
+      webLabel: 'Website',
+      catLabel: 'Category',
+      cityLabel: 'City',
+      cityPlace: 'e.g. Cairo or Dubai',
+      countryLabel: 'Country',
+      emailLabel: 'Work email',
+      submitBtn: 'Run my free AI scan',
+      fine: "No card. We'll ask real buyer questions across 5 AI engines. This prototype uses sample data.",
+      sampleLink: 'Or see a sample report →',
+      whatSee: "What you'll see",
+      whatSub: 'A real baseline, not a generic SEO score.',
+      scoreSmall: 'Sample score',
+      scoreSub: 'Not on the shortlist',
+      scanTitle: 'Asking AI about ',
+      scanCitySub: 'Running real buyer questions in ',
+      resBadge: 'Not on the shortlist',
+      rescanBtn: 'Scan again',
+      questionsTitle: 'The questions that matter',
+      whoNamesTitle: 'Who AI names instead',
+      gapsTitle: 'Your 3 biggest trust gaps',
+      gapsSub: 'Fix these first',
+      planTitle: 'Your 90-day shortlist plan',
+      planSub: 'Ranked by impact',
+      dashBtn: 'Open the full dashboard',
+      plansBtn: 'See plans'
+    },
+    ar: {
+      langBtn: 'English',
+      back: 'الرجوع للموقع',
+      backLink: 'ar.html',
+      eyebrow: 'فحص مجاني للظهور في الذكاء الاصطناعي',
+      title: 'هل الذكاء الاصطناعي يرشّح شركتك أو عيادتك؟',
+      subtitle: 'اكتب اسم نشاطك وهنسأل أسئلة الشراء الحقيقية اللي مرضاك وعملاؤك بيسألوها — عبر ChatGPT وClaude وGemini وPerplexity وGoogle AI. هتشوف درجتك، مين المنافسين اللي الـ AI بيذكرهم بدالك، وأهم ٣ فجوات تصلحهم الأول.',
+      cardTitle: 'ابدأ فحصك المجاني الآن',
+      cardSub: '٦٠ ثانية. بدون بطاقة ائتمان. مصمم للأعمال والعيادات المحلية.',
+      nameLabel: 'اسم النشاط / العيادة',
+      namePlace: 'مثال: عيادة الأمل للأسنان',
+      webLabel: 'رابط الموقع (اختياري)',
+      catLabel: 'نوع النشاط',
+      cityLabel: 'المدينة / المنطقة',
+      cityPlace: 'مثال: التجمع الخامس، زايد، دبي',
+      countryLabel: 'الدولة',
+      emailLabel: 'البريد الإلكتروني للعمل',
+      submitBtn: 'ابدأ فحص الذكاء الاصطناعي المجاني',
+      fine: 'بدون أي كارت. بنسأل أسئلة حقيقية عبر ٥ محركات ذكاء اصطناعي.',
+      sampleLink: 'أو شوف نموذج تقرير تجريبي ←',
+      whatSee: 'إيه اللي هتشوفه في التقرير؟',
+      whatSub: 'فحص مبني على بيانات حقيقية وإشارات ثقة، مش مجرد SEO قديم.',
+      scoreSmall: 'درجة الظهور',
+      scoreSub: 'لست في القائمة القصيرة بعد',
+      scanTitle: 'بنسأل الذكاء الاصطناعي عن ',
+      scanCitySub: 'بنسأل عن حجز الخدمات الحقيقية في ',
+      resBadge: 'لست في القائمة بعد',
+      rescanBtn: 'إعادة الفحص',
+      questionsTitle: 'أسئلة الشراء الأكثر أهمية',
+      whoNamesTitle: 'مين المنافسين اللي الـ AI بيرشحهم مكانك؟',
+      gapsTitle: 'أكبر ٣ فجوات ثقة بتكلفك الاستبعاد',
+      gapsSub: 'ابدأ بإصلاح دول الأول',
+      planTitle: 'خطة الـ ٩٠ يوماً لدخول القائمة الأولى',
+      planSub: 'مرتبة حسب التأثير والجهد',
+      dashBtn: 'فتح لوحة التحكم الكاملة',
+      plansBtn: 'خطط الأسعار'
+    }
+  };
+
+  let currentLang = localStorage.getItem('shortlist_lang') || 'en';
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('shortlist_lang', lang);
+    const t = I18N[lang];
+    if (!t) return;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (lang === 'ar') {
+      document.body.classList.add('rtl');
+    } else {
+      document.body.classList.remove('rtl');
+    }
+
+    const langLabel = $('#auditLangLabel');
+    if (langLabel) langLabel.textContent = t.langBtn;
+
+    const backLink = $('#auditBackLink');
+    if (backLink) {
+      backLink.href = t.backLink;
+      backLink.innerHTML = (lang === 'ar' ? '' : window.icon('arrow-right')) + ' ' + t.back + (lang === 'ar' ? ' ' + window.icon('arrow-right') : '');
+    }
+
+    // Hero & Form texts
+    const heroEye = $('.audit-hero .eyebrow');
+    if (heroEye) heroEye.textContent = t.eyebrow;
+    const heroH1 = $('.audit-hero h1');
+    if (heroH1) heroH1.textContent = t.title;
+    const heroP = $('.audit-hero p');
+    if (heroP) heroP.textContent = t.subtitle;
+
+    const cardH2 = $('.audit-card h2');
+    if (cardH2) cardH2.textContent = t.cardTitle;
+    const cardSub = $('.audit-card .sub');
+    if (cardSub) cardSub.textContent = t.cardSub;
+
+    const btnSubmit = form ? form.querySelector('button[type="submit"]') : null;
+    if (btnSubmit) btnSubmit.innerHTML = t.submitBtn + ' ' + window.icon('arrow-right');
+
+    const sampleBtn = $('#sampleBtn');
+    if (sampleBtn) sampleBtn.textContent = t.sampleLink;
+
+    window.hydrateIcons();
+  }
+
+  const auditLangBtn = $('#auditLangBtn');
+  if (auditLangBtn) {
+    auditLangBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+  }
+
+  // Initialize language on load
+  applyLanguage(currentLang);
 })();
