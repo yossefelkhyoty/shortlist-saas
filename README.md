@@ -36,30 +36,40 @@ Search is undergoing the biggest platform shift in 25 years. Traditional SEO tra
 
 ---
 
-## 📂 Project Structure
+## 📂 Project Structure & Clean Architecture
 
 ```text
-├── assets/
-│   ├── css/
-│   │   ├── app.css        # Dashboard styling & layout
-│   │   ├── audit.css      # Scan view & report styles
-│   │   └── site.css       # Landing page editorial design
-│   ├── img/
-│   │   └── favicon.svg    # Brand icon
-│   └── js/
-│       ├── app.js         # Workspace state & UI interactivity
-│       ├── audit.js       # Scan engine & results renderer
-│       ├── data.js        # Default demo benchmarks & metrics
-│       ├── icons.js       # Feather SVG icon library
-│       └── site.js        # Landing page scripts & interactions
-├── app.html               # SaaS dashboard & client portal
-├── ar.html                # Arabic landing page (RTL)
-├── audit.html             # Free AI visibility scan tool
-├── index.html             # English global landing page
-├── package.json           # Project manifest & run scripts
-├── server.js              # High-performance HTTP server & API
-├── .gitignore             # Ignored private data & playbooks
-└── README.md              # Documentation
+├── public/                     # Static frontend assets served to clients
+│   ├── assets/
+│   │   ├── css/                # Stylesheets (app.css, audit.css, site.css)
+│   │   ├── js/                 # Client scripts (app.js, audit.js, data.js, icons.js, site.js)
+│   │   └── img/                # Visual assets (favicon.svg)
+│   ├── app.html                # SaaS workspace dashboard
+│   ├── ar.html                 # Arabic landing page (RTL)
+│   ├── audit.html              # Free AI visibility scan tool
+│   └── index.html              # English global landing page
+├── src/                        # Modular backend architecture
+│   ├── config/
+│   │   └── config.js           # Centralized configuration & environment loader
+│   ├── controllers/
+│   │   ├── auditController.js  # Scan execution & listing handlers
+│   │   ├── fixController.js    # Schema.org & review template handlers
+│   │   └── staticController.js # Fast static file serving with caching
+│   ├── routes/
+│   │   └── router.js           # HTTP request routing & dispatching
+│   ├── services/
+│   │   ├── auditEngine.js      # Heuristic & multi-engine AI evaluator
+│   │   └── schemaGenerator.js  # JSON-LD Schema & review prompt generator
+│   ├── storage/
+│   │   └── scanStore.js        # Data persistence layer (JSON repository)
+│   ├── utils/
+│   │   └── httpUtils.js        # Safe JSON parsing, MIME types & HTTP helpers
+│   └── app.js                  # Application request handler & CORS middleware
+├── server.js                   # Minimal server entry point
+├── .env.example                # Sample environment variables
+├── .gitignore                  # Git ignore rules (protects private playbooks/data)
+├── package.json                # Project manifest & npm scripts
+└── README.md                   # Project documentation
 ```
 
 ---
