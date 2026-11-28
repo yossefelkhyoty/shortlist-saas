@@ -132,6 +132,7 @@
   }
 
   function renderResults(scan) {
+    const isAr = currentLang === 'ar';
     const business = scan.businessName;
     const city = scan.city;
     const category = scan.category;
@@ -142,9 +143,9 @@
     const gaps = scan.gaps || D.gaps;
     const plan = scan.plan || D.plan;
 
-    $('#resultTitle').textContent = business + ' is not on the shortlist — yet.';
-    $('#resultMeta').textContent = city + ' · ' + category + ' · ' + (scan.totalPrompts || 12) + ' buyer questions · 4 AI engines';
-    $('#resultDate').textContent = 'just now';
+    $('#resultTitle').textContent = isAr ? (business + ' ليس في القائمة القصيرة بعد.') : (business + ' is not on the shortlist — yet.');
+    $('#resultMeta').textContent = city + ' · ' + category + ' · ' + (scan.totalPrompts || 12) + (isAr ? ' سؤال شراء · ٥ محركات ذكاء اصطناعي' : ' buyer questions · 5 AI engines');
+    $('#resultDate').textContent = isAr ? 'الآن' : 'just now';
     $('#scoreText').textContent = score;
 
     // Engine cards
@@ -152,18 +153,21 @@
       '<div class="engine-card">' +
         '<div class="ec-top"><span class="ec-name"><span class="engine-dot" style="background:' + e.color + '"></span>' + esc(e.name) + '</span><span class="ec-score">' + e.score + '</span></div>' +
         '<div class="ec-bar"><i style="width:' + e.score + '%;background:' + e.color + '"></i></div>' +
-        '<div class="ec-note">Appears in ' + (e.wins || 0) + ' of ' + (scan.totalPrompts || 12) + ' prompts · ' + esc(e.note) + '</div>' +
+        '<div class="ec-note">' + (isAr ? ('يظهر في ' + (e.wins || 0) + ' من ' + (scan.totalPrompts || 12) + ' سؤال') : ('Appears in ' + (e.wins || 0) + ' of ' + (scan.totalPrompts || 12) + ' prompts')) + ' · ' + esc(e.note) + '</div>' +
       '</div>'
     )).join('');
 
     // Prompt table
     $('#promptRows').innerHTML = prompts.slice(0, 6).map((p) => {
+      const statusText = p.mentioned
+        ? (isAr ? ('مرشح بالمركز #' + p.pos) : ('Mentioned #' + p.pos))
+        : (isAr ? 'غير مذكور' : 'Not mentioned');
       const status = p.mentioned
-        ? '<span class="hit">Mentioned #' + p.pos + '</span>'
-        : '<span class="miss">Not mentioned</span>';
+        ? '<span class="hit">' + statusText + '</span>'
+        : '<span class="miss">' + statusText + '</span>';
       const trendClass = p.trend === 'up' ? 'up' : p.trend === 'down' ? 'down' : 'flat';
       const arrow = p.trend === 'up' ? '↑' : p.trend === 'down' ? '↓' : '→';
-      const compText = Array.isArray(p.competitors) ? p.competitors.join(', ') : (competitors[0] ? competitors[0].name : 'Top competitor');
+      const compText = Array.isArray(p.competitors) ? p.competitors.join(', ') : (competitors[0] ? competitors[0].name : (isAr ? 'أقوى منافس' : 'Top competitor'));
       return '<tr>' +
         '<td class="q">' + esc(p.q) + '</td>' +
         '<td>' + status + '</td>' +
@@ -173,7 +177,7 @@
     }).join('');
 
     // Leaderboard
-    const leaders = competitors.concat([{ name: business + ' (you)', score: score, you: true }]).sort((a, b) => b.score - a.score);
+    const leaders = competitors.concat([{ name: business + (isAr ? ' (أنت)' : ' (you)'), score: score, you: true }]).sort((a, b) => b.score - a.score);
     $('#leaderList').innerHTML = leaders.map((l, i) => (
       '<div class="leader-row' + (l.you ? ' you' : '') + '">' +
         '<span class="lr-rank">' + (i + 1) + '</span>' +
@@ -183,19 +187,22 @@
     )).join('');
 
     // Gaps
-    $('#gapList').innerHTML = gaps.slice(0, 3).map((g) => (
-      '<div class="gap-row">' +
+    $('#gapList').innerHTML = gaps.slice(0, 3).map((g) => {
+      const impactLabel = isAr ? (g.impact === 'High' ? 'تأثير مرتفع' : 'تأثير متوسط') : (g.impact + ' impact');
+      const effortLabel = isAr ? (g.effort === 'Low' ? 'جهد بسيط' : g.effort === 'Medium' ? 'جهد متوسط' : 'جهد كبير') : (g.effort + ' effort');
+      return '<div class="gap-row">' +
         '<div class="gap-icon">' + window.icon(g.icon || 'shield') + '</div>' +
         '<div class="gap-body"><b>' + esc(g.title) + '</b><p>' + esc(g.desc) + '</p>' +
-          '<div class="gap-tags"><span class="gap-tag high">' + esc(g.impact) + ' impact</span><span class="gap-tag">' + esc(g.effort) + ' effort</span></div>' +
+          '<div class="gap-tags"><span class="gap-tag high">' + esc(impactLabel) + '</span><span class="gap-tag">' + esc(effortLabel) + '</span></div>' +
         '</div>' +
-      '</div>'
-    )).join('');
+      '</div>';
+    }).join('');
 
     // Plan
-    $('#planGrid').innerHTML = plan.map((p) => (
-      '<div class="plan-step"><div class="ps-week">' + esc(p.week) + '</div><b>' + esc(p.title) + '</b><p>' + esc(p.desc) + '</p></div>'
-    )).join('');
+    $('#planGrid').innerHTML = plan.map((p) => {
+      const weekLabel = isAr ? p.week.replace(/Week/g, 'أسبوع').replace(/–/g, ' إلى ') : p.week;
+      return '<div class="plan-step"><div class="ps-week">' + esc(weekLabel) + '</div><b>' + esc(p.title) + '</b><p>' + esc(p.desc) + '</p></div>';
+    }).join('');
 
     // Score ring
     const ring = $('#scoreRing');
@@ -300,30 +307,81 @@
       nameLabel: 'Business name',
       namePlace: 'e.g. Apex Clinic',
       webLabel: 'Website',
+      webPlace: 'https://example.com',
       catLabel: 'Category',
       cityLabel: 'City',
       cityPlace: 'e.g. Cairo or Dubai',
       countryLabel: 'Country',
       emailLabel: 'Work email',
+      emailPlace: 'you@business.com',
       submitBtn: 'Run my free AI scan',
-      fine: "No card. We'll ask real buyer questions across 5 AI engines. This prototype uses sample data.",
+      fine: "No card. We'll ask 12 real buyer questions across 5 AI engines. This prototype uses sample data — no data is sent.",
       sampleLink: 'Or see a sample report →',
       whatSee: "What you'll see",
       whatSub: 'A real baseline, not a generic SEO score.',
-      scoreSmall: 'Sample score',
-      scoreSub: 'Not on the shortlist',
+      sampleScore: 'Sample score',
+      sampleStatus: 'Not on the shortlist',
+      sampleWon: '2 of 12 prompts won',
+      bullet1: 'Which competitors AI names instead of you',
+      bullet2: 'The 3 trust gaps costing you the answer',
+      bullet3: 'A 90-day plan ranked by impact',
+      bullet4: 'A report you can share with your team',
+      stat1: 'of consumers ask AI for local recommendations',
+      stat2: 'of locations get recommended by ChatGPT',
+      asideNote: 'Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026. Demo data is illustrative.',
       scanTitle: 'Asking AI about ',
       scanCitySub: 'Running real buyer questions in ',
+      resEyebrow: 'Free scan report',
       resBadge: 'Not on the shortlist',
       rescanBtn: 'Scan again',
+      scoreLabel: 'Shortlist score',
+      scoreSummary: 'You appeared in 2 of 12 answers',
+      scoreSubText: 'Your top competitor appeared in 9 of 12. AI names 2–4 businesses per answer.',
       questionsTitle: 'The questions that matter',
+      promptCountMini: '6 of 12 shown',
+      thQ: 'Buyer question',
+      thStatus: 'Status',
+      thCompetitor: 'Named instead',
+      thTrend: 'Trend',
       whoNamesTitle: 'Who AI names instead',
+      shareOfVoice: 'Share of voice',
+      leaderNote: 'AI names an average of 3.2 businesses per answer. You are in 2 of 12 prompts.',
+      answerTitle: 'What the answer looks like',
+      acNotMentioned: 'Your business is not mentioned in this answer.',
       gapsTitle: 'Your 3 biggest trust gaps',
       gapsSub: 'Fix these first',
       planTitle: 'Your 90-day shortlist plan',
       planSub: 'Ranked by impact',
+      gateTitle: 'Get the full 12-page report',
+      gateDesc: 'Includes all 12 prompts, engine-by-engine answers, the full Trust Graph and a prioritized fix plan you can hand to your team.',
+      btnEmailMe: 'Email it to me',
       dashBtn: 'Open the full dashboard',
-      plansBtn: 'See plans'
+      plansBtn: 'See plans',
+      rescanBottom: 'Run another scan',
+      resultNote: 'Demo data · AI answers vary between runs. Shortlist reports patterns across multiple prompts, not a guaranteed ranking. Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026.',
+      optChooseCat: 'Choose a category',
+      optDental: 'Dental / orthodontics',
+      optMedSpa: 'Med spa / aesthetics',
+      optHome: 'Home services (HVAC, plumbing, roofing)',
+      optLaw: 'Law firm',
+      optVet: 'Veterinary',
+      optAuto: 'Auto repair',
+      optOther: 'Other local service',
+      optEgypt: 'Egypt',
+      optUAE: 'United Arab Emirates',
+      optKSA: 'Saudi Arabia',
+      optUS: 'United States',
+      optUK: 'United Kingdom',
+      optCanada: 'Canada',
+      optAus: 'Australia',
+      optOtherCountry: 'Other',
+      hitPrefix: 'Mentioned #',
+      missText: 'Not mentioned',
+      highImpact: 'High impact',
+      medImpact: 'Medium impact',
+      lowEffort: 'Low effort',
+      medEffort: 'Medium effort',
+      highEffort: 'High effort'
     },
     ar: {
       langBtn: 'English',
@@ -336,35 +394,86 @@
       cardSub: '٦٠ ثانية. بدون بطاقة ائتمان. مصمم للأعمال والعيادات المحلية.',
       nameLabel: 'اسم النشاط / العيادة',
       namePlace: 'مثال: عيادة الأمل للأسنان',
-      webLabel: 'رابط الموقع (اختياري)',
-      catLabel: 'نوع النشاط',
-      cityLabel: 'المدينة / المنطقة',
+      webLabel: 'رابط الموقع الإلكتروني',
+      webPlace: 'https://example.com',
+      catLabel: 'نوع النشاط أو التخصص',
+      cityLabel: 'المدينة أو المنطقة',
       cityPlace: 'مثال: التجمع الخامس، زايد، دبي',
       countryLabel: 'الدولة',
       emailLabel: 'البريد الإلكتروني للعمل',
+      emailPlace: 'you@business.com',
       submitBtn: 'ابدأ فحص الذكاء الاصطناعي المجاني',
-      fine: 'بدون أي كارت. بنسأل أسئلة حقيقية عبر ٥ محركات ذكاء اصطناعي.',
+      fine: 'بدون بطاقة. بنسأل ١٢ سؤال شراء حقيقي عبر ٥ محركات ذكاء اصطناعي. بيانات تجريبية آمنة.',
       sampleLink: 'أو شوف نموذج تقرير تجريبي ←',
       whatSee: 'إيه اللي هتشوفه في التقرير؟',
       whatSub: 'فحص مبني على بيانات حقيقية وإشارات ثقة، مش مجرد SEO قديم.',
-      scoreSmall: 'درجة الظهور',
-      scoreSub: 'لست في القائمة القصيرة بعد',
+      sampleScore: 'درجة تجريبية',
+      sampleStatus: 'لست في القائمة القصيرة بعد',
+      sampleWon: 'رابح في ٢ من أصل ١٢ سؤالاً',
+      bullet1: 'مين المنافسين اللي الذكاء الاصطناعي بيذكرهم بدالك',
+      bullet2: 'أهم ٣ فجوات ثقة بتكلفك الاستبعاد من الإجابة',
+      bullet3: 'خطة عمل لـ ٩٠ يوماً مرتبة حسب التأثير والجهد',
+      bullet4: 'تقرير كامل ومفصل تقدر تشاركه مع فريقك',
+      stat1: 'من العملاء بيسألوا الذكاء الاصطناعي عن أفضل الخدمات القريبة',
+      stat2: 'فقط من الشركات بيرشحها ChatGPT بالاسم',
+      asideNote: 'المصادر: BrightLocal LCRS 2026، SOCi 2026. البيانات لغرض العرض التجريبي.',
       scanTitle: 'بنسأل الذكاء الاصطناعي عن ',
       scanCitySub: 'بنسأل عن حجز الخدمات الحقيقية في ',
+      resEyebrow: 'تقرير الفحص المجاني',
       resBadge: 'لست في القائمة بعد',
       rescanBtn: 'إعادة الفحص',
+      scoreLabel: 'درجة الظهور في الذكاء الاصطناعي',
+      scoreSummary: 'ظهرت في ٢ فقط من أصل ١٢ إجابة',
+      scoreSubText: 'أقرب منافس لك ظهر في ٩ من ١٢. الذكاء الاصطناعي يذكر من ٢ إلى ٤ خيارات في الإجابة.',
       questionsTitle: 'أسئلة الشراء الأكثر أهمية',
+      promptCountMini: 'عرض ٦ من أصل ١٢ سؤالاً',
+      thQ: 'سؤال المشتري',
+      thStatus: 'حالة الظهور',
+      thCompetitor: 'المنافس المذكور بدالك',
+      thTrend: 'المسار',
       whoNamesTitle: 'مين المنافسين اللي الـ AI بيرشحهم مكانك؟',
+      shareOfVoice: 'حصة الظهور',
+      leaderNote: 'الذكاء الاصطناعي يذكر متوسط ٣.٢ نشاط لكل سؤال. أنت ظهرت في ٢ فقط.',
+      answerTitle: 'شكل إجابة الذكاء الاصطناعي الحقيقية',
+      acNotMentioned: 'نشاطك التجاري غير مذكور في هذه الإجابة.',
       gapsTitle: 'أكبر ٣ فجوات ثقة بتكلفك الاستبعاد',
       gapsSub: 'ابدأ بإصلاح دول الأول',
       planTitle: 'خطة الـ ٩٠ يوماً لدخول القائمة الأولى',
       planSub: 'مرتبة حسب التأثير والجهد',
+      gateTitle: 'احصل على التقرير الكامل المكون من ١٢ صفحة',
+      gateDesc: 'يشمل كل الـ ١٢ سؤالاً، الإجابات لكل محرك، شجرة الثقة الكاملة، وخطة إصلاح جاهزة للتطبيق.',
+      btnEmailMe: 'أرسل لي التقرير',
       dashBtn: 'فتح لوحة التحكم الكاملة',
-      plansBtn: 'خطط الأسعار'
+      plansBtn: 'خطط الأسعار',
+      rescanBottom: 'إجراء فحص آخر',
+      resultNote: 'بيانات تجريبية · إجابات الذكاء الاصطناعي تختلف بحسب السياق. Shortlist يرصد الأنماط العامة وليس تصنيفاً مضموناً.',
+      optChooseCat: 'اختر نوع النشاط',
+      optDental: 'طب وتجميل الأسنان',
+      optMedSpa: 'سبا طبي وتجميل وجلدية',
+      optHome: 'خدمات منزلية (تشطيبات، تكييف، صيانة)',
+      optLaw: 'مكاتب محاماة واستشارات قانونية',
+      optVet: 'عيادات بيطرية',
+      optAuto: 'صيانة سيارات',
+      optOther: 'نشاط محلي آخر',
+      optEgypt: 'مصر',
+      optUAE: 'الإمارات العربية المتحدة',
+      optKSA: 'المملكة العربية السعودية',
+      optUS: 'الولايات المتحدة',
+      optUK: 'المملكة المتحدة',
+      optCanada: 'كندا',
+      optAus: 'أستراليا',
+      optOtherCountry: 'دولة أخرى',
+      hitPrefix: 'مرشح بالمركز #',
+      missText: 'غير مذكور',
+      highImpact: 'تأثير مرتفع',
+      medImpact: 'تأثير متوسط',
+      lowEffort: 'جهد بسيط',
+      medEffort: 'جهد متوسط',
+      highEffort: 'جهد كبير'
     }
   };
 
-  let currentLang = localStorage.getItem('shortlist_lang') || 'en';
+  let currentLang = localStorage.getItem('shortlist_lang') || 'ar';
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -389,24 +498,110 @@
       backLink.innerHTML = (lang === 'ar' ? '' : window.icon('arrow-right')) + ' ' + t.back + (lang === 'ar' ? ' ' + window.icon('arrow-right') : '');
     }
 
-    // Hero & Form texts
-    const heroEye = $('.audit-hero .eyebrow');
-    if (heroEye) heroEye.textContent = t.eyebrow;
-    const heroH1 = $('.audit-hero h1');
-    if (heroH1) heroH1.textContent = t.title;
-    const heroP = $('.audit-hero p');
-    if (heroP) heroP.textContent = t.subtitle;
+    const linkPricing = $('#linkPricing');
+    if (linkPricing) {
+      linkPricing.href = (lang === 'ar' ? 'ar.html#pricing' : 'index.html#pricing');
+    }
 
-    const cardH2 = $('.audit-card h2');
-    if (cardH2) cardH2.textContent = t.cardTitle;
-    const cardSub = $('.audit-card .sub');
-    if (cardSub) cardSub.textContent = t.cardSub;
+    // Apply translations to all data-i18n elements
+    $$('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) {
+        el.textContent = t[key];
+      }
+    });
 
-    const btnSubmit = form ? form.querySelector('button[type="submit"]') : null;
-    if (btnSubmit) btnSubmit.innerHTML = t.submitBtn + ' ' + window.icon('arrow-right');
+    // Placeholders
+    const bInput = $('#businessName');
+    if (bInput && t.namePlace) bInput.placeholder = t.namePlace;
+    const wInput = $('#website');
+    if (wInput && t.webPlace) wInput.placeholder = t.webPlace;
+    const cInput = $('#city');
+    if (cInput && t.cityPlace) cInput.placeholder = t.cityPlace;
+    const eInput = $('#email');
+    if (eInput && t.emailPlace) eInput.placeholder = t.emailPlace;
+    const repInput = $('#reportEmail');
+    if (repInput && t.emailPlace) repInput.placeholder = t.emailPlace;
 
-    const sampleBtn = $('#sampleBtn');
-    if (sampleBtn) sampleBtn.textContent = t.sampleLink;
+    // Translate category select options
+    const catSelect = $('#category');
+    if (catSelect) {
+      const catOpts = {
+        '': t.optChooseCat,
+        'Dental': t.optDental,
+        'Med spa': t.optMedSpa,
+        'Home services': t.optHome,
+        'Law firm': t.optLaw,
+        'Veterinary': t.optVet,
+        'Auto repair': t.optAuto,
+        'Other': t.optOther
+      };
+      Array.from(catSelect.options).forEach(opt => {
+        if (catOpts[opt.value]) opt.textContent = catOpts[opt.value];
+      });
+    }
+
+    // Translate country select options
+    const countrySelect = $('#country');
+    if (countrySelect) {
+      const countryOpts = {
+        'Egypt': t.optEgypt,
+        'UAE': t.optUAE,
+        'Saudi Arabia': t.optKSA,
+        'US': t.optUS,
+        'UK': t.optUK,
+        'Canada': t.optCanada,
+        'Australia': t.optAus,
+        'Other': t.optOtherCountry
+      };
+      Array.from(countrySelect.options).forEach(opt => {
+        if (countryOpts[opt.value]) opt.textContent = countryOpts[opt.value];
+      });
+    }
+
+    // Scan step text update
+    const steps = $$('.scan-step');
+    const stepEn = [
+      'Finding the questions buyers ask',
+      'Asking ChatGPT',
+      'Asking Claude',
+      'Asking Gemini',
+      'Asking Perplexity',
+      'Asking Google AI',
+      'Auditing trust signals'
+    ];
+    const stepAr = [
+      'تحديد أسئلة الشراء الحقيقية للعملاء',
+      'سؤال ChatGPT عن أفضل مقدم خدمة',
+      'سؤال Claude وتحليل الكيانات',
+      'سؤال Gemini واستخراج إشارات الخرائط',
+      'سؤال Perplexity وتحليل المصادر',
+      'سؤال Google AI Overviews',
+      'فحص إشارات الثقة والـ Schema المهيكلة'
+    ];
+    steps.forEach((s, idx) => {
+      const st = s.querySelector('.st');
+      const stHtml = st ? st.outerHTML : '<span class="st"></span>';
+      s.innerHTML = stHtml + ' ' + (lang === 'ar' ? stepAr[idx] : stepEn[idx]);
+    });
+
+    // If results are currently showing, re-render them with the current language
+    if (currentScanData && !resultsView.hidden) {
+      renderResults(currentScanData);
+    }
+
+    window.hydrateIcons();
+  }
+
+  const auditLangBtn = $('#auditLangBtn');
+  if (auditLangBtn) {
+    auditLangBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    });
+  }
+
+  // Initialize language on load
+  applyLanguage(currentLang);
 
     window.hydrateIcons();
   }

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — الصفحة غير موجودة | Shortlist</title>
+  <meta name="description" content="عفواً، الصفحة التي تبحث عنها غير موجودة في منصة Shortlist.">
+  <meta name="theme-color" content="#14171c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    body.error-page {
+      background: #14171c;
+      color: #f4efe4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-arabic, 'IBM Plex Sans Arabic', sans-serif);
+    }
+    body.error-page.ltr {
+      direction: ltr;
+      font-family: var(--font-body, 'Manrope', sans-serif);
+    }
+    .error-nav {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .error-nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .error-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .error-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 90, 54, 0.15) 0%, rgba(20, 23, 28, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .error-card {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 90, 54, 0.12);
+      border: 1px solid rgba(255, 90, 54, 0.3);
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+    .error-number {
+      font-family: var(--font-display, Georgia, serif);
+      font-size: clamp(80px, 14vw, 130px);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 30%, rgba(244, 239, 228, 0.35) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .error-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 16px 0 12px;
+      color: #fff;
+    }
+    .error-desc {
+      font-size: 16px;
+      color: rgba(244, 239, 228, 0.65);
+      line-height: 1.7;
+      margin: 0 0 36px;
+    }
+    .error-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      background: #f4efe4;
+      color: #14171c;
+    }
+    .btn-white:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4efe4;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="error-page">
+
+  <header class="error-nav">
+    <div class="container error-nav-inner">
+      <a class="brand" href="index.html" aria-label="Shortlist">
+        <span class="brand-mark" data-icon="list-check"></span>
+        <span style="color:#f4efe4">shortlist<span class="brand-dot">.</span></span>
+      </a>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button type="button" class="lang-pill" id="errorLangBtn" style="color:#f4efe4;border-color:rgba(255,255,255,0.2)">
+          <span data-icon="globe"></span>
+          <b id="errorLangText">English</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="error-main">
+    <div class="error-glow"></div>
+    <div class="error-card">
+      <div class="error-badge">
+        <span data-icon="alert"></span>
+        <span id="errBadgeText">خطأ 404</span>
+      </div>
+      <h1 class="error-number">404</h1>
+      <h2 class="error-title" id="errTitleText">عفواً، الصفحة التي تبحث عنها غير موجودة</h2>
+      <p class="error-desc" id="errDescText">ربما تم نقل الصفحة أو كتابة الرابط بشكل غير صحيح. لا تقلق، يمكنك العودة للصفحة الرئيسية أو تجربة فحص ظهور نشاطك في الذكاء الاصطناعي مجاناً.</p>
+      
+      <div class="error-actions">
+        <a class="btn btn-primary" id="btnErrAudit" href="audit.html">
+          <span data-icon="search"></span>
+          <span id="btnErrAuditText">إجراء فحص مجاني</span>
+        </a>
+        <a class="btn btn-white" id="btnErrHome" href="ar.html">
+          <span data-icon="home"></span>
+          <span id="btnErrHomeText">الرئيسية</span>
+        </a>
+        <a class="btn btn-glass" id="btnErrApp" href="app.html">
+          <span data-icon="chart"></span>
+          <span id="btnErrAppText">لوحة التحكم</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script>
+    (function() {
+      window.hydrateIcons();
+      var lang = localStorage.getItem('shortlist_lang') || 'ar';
+      
+      function setLang(l) {
+        lang = l;
+        localStorage.setItem('shortlist_lang', l);
+        var isAr = l === 'ar';
+        document.documentElement.lang = l;
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        document.body.className = 'error-page ' + (isAr ? 'rtl' : 'ltr');
+
+        document.getElementById('errorLangText').textContent = isAr ? 'English' : 'العربية';
+        document.getElementById('errBadgeText').textContent = isAr ? 'خطأ 404' : '404 Error';
+        document.getElementById('errTitleText').textContent = isAr ? 'عفواً، الصفحة التي تبحث عنها غير موجودة' : 'Page Not Found';
+        document.getElementById('errDescText').textContent = isAr 
+          ? 'ربما تم نقل الصفحة أو كتابة الرابط بشكل غير صحيح. لا تقلق، يمكنك العودة للصفحة الرئيسية أو تجربة فحص الذكاء الاصطناعي مجاناً.'
+          : 'The page you requested does not exist or has been moved. You can head back to our homepage or run a free AI scan.';
+        document.getElementById('btnErrAuditText').textContent = isAr ? 'إجراء فحص مجاني' : 'Run Free AI Scan';
+        document.getElementById('btnErrHomeText').textContent = isAr ? 'الرئيسية' : 'Home';
+        document.getElementById('btnErrHome').href = isAr ? 'ar.html' : 'index.html';
+        document.getElementById('btnErrAppText').textContent = isAr ? 'لوحة التحكم' : 'Workspace';
+        window.hydrateIcons();
+      }
+
+      setLang(lang);
+
+      document.getElementById('errorLangBtn').addEventListener('click', function() {
+        setLang(lang === 'ar' ? 'en' : 'ar');
+      });
+    })();
+  </script>
+</body>
+</html>

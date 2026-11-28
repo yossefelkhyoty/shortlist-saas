@@ -97,6 +97,137 @@
     const bTitle = $('#breadcrumbPage');
     if (bTitle) bTitle.textContent = PAGE_TITLES[curKey] || curKey;
 
+    const isAr = lang === 'ar';
+    const bName = D.business ? D.business.name : 'Glow Med Spa';
+
+    // Page titles & Greetings
+    const h1 = $('#page-overview .page-head h1');
+    if (h1) h1.textContent = isAr ? 'صباح الخير، ليلى.' : 'Good morning, Layla.';
+    const subP = $('#page-overview .page-head p');
+    if (subP) subP.textContent = isAr ? ('إليك ما قاله الذكاء الاصطناعي عن ' + bName + ' هذا الأسبوع. آخر فحص: منذ ساعتين.') : ("Here's what AI said about " + bName + ' this week. Last scan: 2 hours ago.');
+
+    const expBtn = $('#exportOverview');
+    if (expBtn) expBtn.innerHTML = icon('download') + ' ' + (isAr ? 'تصدير' : 'Export');
+    const runBtn = $('#runScanOverview');
+    if (runBtn) runBtn.innerHTML = icon('refresh') + ' ' + (isAr ? 'فحص جديد' : 'Run scan');
+
+    // KPI Labels
+    const kpiLabels = $$('.kpi-card .k-label');
+    if (kpiLabels[0]) kpiLabels[0].innerHTML = (isAr ? 'درجة الظهور ' : 'Shortlist score ') + icon('target');
+    if (kpiLabels[1]) kpiLabels[1].innerHTML = (isAr ? 'الأسئلة الرابحة ' : 'Prompts won ') + icon('search');
+    if (kpiLabels[2]) kpiLabels[2].innerHTML = (isAr ? 'حصة الظهور ' : 'Share of voice ') + icon('users');
+    if (kpiLabels[3]) kpiLabels[3].innerHTML = (isAr ? 'إحالات الذكاء الاصطناعي ' : 'AI referrals ') + icon('globe');
+
+    // Search input
+    const gSearch = $('#globalSearch');
+    if (gSearch) gSearch.placeholder = isAr ? 'ابحث في الأسئلة والمنافسين...' : 'Search prompts, competitors…';
+
+    // Overview panels
+    const p1H2 = $('#page-overview .grid-main .panel:first-child h2');
+    if (p1H2) p1H2.textContent = isAr ? 'درجة الظهور في الذكاء الاصطناعي' : 'Shortlist score';
+    const p1Sub = $('#page-overview .grid-main .panel:first-child .sub');
+    if (p1Sub) p1Sub.textContent = isAr ? ('نسبة إجابات الذكاء الاصطناعي التي تذكر ' + (D.business ? D.business.shortName : 'نشاطك') + '، مرجحة حسب الأهمية.') : ('Share of AI answers where ' + (D.business ? D.business.shortName : 'Glow') + ' is named, weighted by prominence.');
+
+    const p2H2 = $('#page-overview .grid-main .panel:last-child h2');
+    if (p2H2) p2H2.textContent = isAr ? 'تفصيل أداء المحركات' : 'Engine breakdown';
+
+    const p3H2 = $('#page-overview .grid-third .panel:nth-child(1) h2');
+    if (p3H2) p3H2.textContent = isAr ? 'إجابة الأسبوع من الذكاء الاصطناعي' : 'AI answer of the week';
+
+    const p4H2 = $('#page-overview .grid-third .panel:nth-child(2) h2');
+    if (p4H2) p4H2.textContent = isAr ? 'المنافسون الذين يرشحهم الذكاء الاصطناعي' : 'Who AI names';
+
+    const p5H2 = $('#page-overview .grid-third .panel:nth-child(3) h2');
+    if (p5H2) p5H2.textContent = isAr ? 'إصلاحات ذات أولوية قصوى' : 'Fix these first';
+
+    // Tab Headers
+    const prH1 = $('#page-prompts .page-head h1');
+    if (prH1) prH1.textContent = isAr ? 'فحص أسئلة الشراء الحقيقية' : 'Shortlist scan';
+    const prP = $('#page-prompts .page-head p');
+    if (prP) prP.textContent = isAr ? 'أسئلة الشراء الحقيقية في مدينتك عبر ٥ محركات ذكاء اصطناعي.' : 'Real buyer prompts in your city across 5 AI engines.';
+
+    const compH1 = $('#page-competitors .page-head h1');
+    if (compH1) compH1.textContent = isAr ? 'تحليل المنافسين وحصة الظهور' : 'Competitor intelligence';
+    const compP = $('#page-competitors .page-head p');
+    if (compP) compP.textContent = isAr ? 'من يرشحه الذكاء الاصطناعي بدلاً منك، ولماذا يفوزون بالإجابة.' : 'Who AI recommends instead of you, and why they win.';
+
+    const trustH1 = $('#page-trust .page-head h1');
+    if (trustH1) trustH1.textContent = isAr ? 'شجرة إشارات الثقة (Trust Graph)' : 'Trust graph';
+    const trustP = $('#page-trust .page-head p');
+    if (trustP) trustP.textContent = isAr ? 'إشارات الثقة التي تقرؤها روبوتات ChatGPT وClaude وGemini.' : 'Signals AI uses to verify your business before recommending it.';
+
+    const fixH1 = $('#page-fixes .page-head h1');
+    if (fixH1) fixH1.textContent = isAr ? 'خطة الإصلاح الذكية (٩٠ يوماً)' : 'Fix plan';
+    const fixP = $('#page-fixes .page-head p');
+    if (fixP) fixP.textContent = isAr ? 'خطوات عملية وتوليد أكواد Schema للدخول في القائمة الأولى.' : 'Prioritized fixes to earn AI recommendations in 90 days.';
+
+    const repH1 = $('#page-reports .page-head h1');
+    if (repH1) repH1.textContent = isAr ? 'التقارير ولوحة الوكالات' : 'Client reports';
+    const repP = $('#page-reports .page-head p');
+    if (repP) repP.textContent = isAr ? 'توليد تقارير White-label جاهزة للطباعة والتسليم للعملاء.' : 'Client-ready reports with your agency branding.';
+
+    const setH1 = $('#page-settings .page-head h1');
+    if (setH1) setH1.textContent = isAr ? 'إعدادات مساحة العمل' : 'Settings';
+    const setP = $('#page-settings .page-head p');
+    if (setP) setP.textContent = isAr ? 'إدارة تفاصيل النشاط والربط ومحركات البحث.' : 'Manage your business profile, competitors and alerts.';
+
+    // Buttons across tabs
+    const expPrompts = $('#exportPrompts');
+    if (expPrompts) expPrompts.innerHTML = icon('download') + (isAr ? ' تصدير CSV' : ' Export CSV');
+    const addComp = $('#addCompetitorBtn');
+    if (addComp) addComp.innerHTML = icon('plus') + (isAr ? ' إضافة منافس' : ' Add competitor');
+    const runComp = $('#runScanCompetitors');
+    if (runComp) runComp.innerHTML = icon('refresh') + (isAr ? ' فحص جديد' : ' Run scan');
+    const runTrust = $('#runTrustAudit');
+    if (runTrust) runTrust.innerHTML = icon('refresh') + (isAr ? ' فحص جديد' : ' Run audit');
+    const newTsk = $('#newTaskBtn');
+    if (newTsk) newTsk.innerHTML = icon('plus') + (isAr ? ' مهمة جديدة' : ' New task');
+    const brfBtn = $('#briefBtn');
+    if (brfBtn) brfBtn.innerHTML = icon('wand') + (isAr ? ' توليد مسودة محتوى' : ' Generate content brief');
+
+    // Kanban Columns
+    const colTodo = $('.kanban-col:nth-child(1) .kanban-col-head');
+    if (colTodo) colTodo.innerHTML = (isAr ? 'قيد الانتظار ' : 'To do ') + '<span id="countTodo">' + (tasks ? tasks.filter(t => t.status === 'todo').length : 0) + '</span>';
+    const colProg = $('.kanban-col:nth-child(2) .kanban-col-head');
+    if (colProg) colProg.innerHTML = (isAr ? 'جاري التنفيذ ' : 'In progress ') + '<span id="countProgress">' + (tasks ? tasks.filter(t => t.status === 'progress').length : 0) + '</span>';
+    const colDone = $('.kanban-col:nth-child(3) .kanban-col-head');
+    if (colDone) colDone.innerHTML = (isAr ? 'تم الإنجاز ' : 'Done ') + '<span id="countDone">' + (tasks ? tasks.filter(t => t.status === 'done').length : 0) + '</span>';
+
+    // Trust Card
+    const trSmall = $('.trust-score-card small');
+    if (trSmall) trSmall.textContent = isAr ? 'درجة الثقة الإجمالية' : 'Trust score';
+    const trB = $('.trust-score-card b');
+    if (trB) trB.textContent = isAr ? 'مقبول — قابل للتحسين خلال ٩٠ يوماً' : 'Fair — fixable in 90 days';
+    const trP = $('.trust-score-card p');
+    if (trP) trP.textContent = isAr ? 'التقييمات والـ Schema هما أكبر فجوة. كلاهما مكسب سريع.' : 'Reviews and citations are the biggest gates. Both are low-effort wins.';
+    const trBtn = $('.trust-score-card button');
+    if (trBtn) trBtn.textContent = isAr ? 'توليد خطة الإصلاح' : 'Generate my fix plan';
+
+    // How AI decides panel
+    const trDecideH2 = $('#page-trust .panel-head h2');
+    if (trDecideH2) trDecideH2.textContent = isAr ? 'كيف يقرر الذكاء الاصطناعي من يرشح؟' : 'How AI decides who to trust';
+    const trMini = $('#page-trust .panel-head .mini');
+    if (trMini) trMini.textContent = isAr ? 'ملخص سريع' : 'The short version';
+
+    const trCol1 = $('#page-trust .grid-third > div:nth-child(1)');
+    if (trCol1) trCol1.innerHTML = (isAr ? '<b style="font-size:10px;display:block;margin-bottom:4px">١. اتساق البيانات الأساسية</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">الاسم والعنوان والهاتف وساعات العمل يجب أن تتطابق عبر موقعك وجوجل مابس والدلائل.</p>' : '<b style="font-size:10px;display:block;margin-bottom:4px">1. Consistent facts</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Name, address, phone, hours and services must match across your site, Google, directories and social.</p>');
+
+    const trCol2 = $('#page-trust .grid-third > div:nth-child(2)');
+    if (trCol2) trCol2.innerHTML = (isAr ? '<b style="font-size:10px;display:block;margin-bottom:4px">٢. تقييمات حديثة ومستمرة</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">الذكاء الاصطناعي يرشح الشركات ذات تقييم ٤.٢★ فما فوق مع تقييمات تذكر اسم الخدمة المطلوبة نصياً.</p>' : '<b style="font-size:10px;display:block;margin-bottom:4px">2. Recent proof</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">AI recommends businesses around 4.2★ with recent reviews that mention the specific service being asked about.</p>');
+
+    const trCol3 = $('#page-trust .grid-third > div:nth-child(3)');
+    if (trCol3) trCol3.innerHTML = (isAr ? '<b style="font-size:10px;display:block;margin-bottom:4px">٣. محتوى قابل للاقتباس (Schema)</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">صفحات الخدمات المنفصلة والأسئلة الشائعة والـ Schema تعطي الذكاء الاصطناعي مادة موثقة للاقتباس.</p>' : '<b style="font-size:10px;display:block;margin-bottom:4px">3. Citable content</b><p style="font-size:8.5px;color:var(--muted);line-height:1.55">Clear service pages, FAQs, credentials and schema give AI something accurate to quote and recommend.</p>');
+
+    // Competitors analysis panel
+    const compPanelH2 = $('#page-competitors .panel-head h2');
+    if (compPanelH2) compPanelH2.textContent = isAr ? 'لماذا يفوز المنافسون — وأين تكمن فرصتك؟' : 'Why they win — and where you can win';
+    const compMini = $('#page-competitors .panel-head .mini');
+    if (compMini) compMini.textContent = isAr ? 'تحليل الفجوات' : 'Gap analysis';
+
+    // Rerender prompts table and tasks so headers match
+    if (typeof renderPrompts === 'function') renderPrompts();
+    if (typeof renderKanban === 'function') renderKanban();
+
     hydrate();
   }
   const COMPETITOR_NOTES = {
@@ -451,29 +582,33 @@
   function renderPrompts() {
     const tbody = $('#promptTable');
     if (!tbody) return;
+    const isAr = currentLang === 'ar';
     const rows = filteredPrompts();
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No prompts match this filter. Try a broader search.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">' + (isAr ? 'لا توجد أسئلة تطابق هذا البحث. جرب كلمة أخرى.' : 'No prompts match this filter. Try a broader search.') + '</td></tr>';
     } else {
       tbody.innerHTML = rows.map((prompt) => {
         const index = D.prompts.indexOf(prompt);
         const trendClass = prompt.trend === 'up' ? 'up' : prompt.trend === 'down' ? 'down' : 'flat';
         const arrow = prompt.trend === 'up' ? '↑' : prompt.trend === 'down' ? '↓' : '→';
+        const winText = isAr ? 'مرشح' : 'Mentioned';
+        const lossText = isAr ? 'غير مذكور' : 'Not mentioned';
+        const viewText = isAr ? 'عرض' : 'View';
         return '<tr>' +
           '<td class="q">' + esc(prompt.q) + '</td>' +
           '<td><div class="engines">' + prompt.engines.map(engineDot).join('') + '</div></td>' +
           '<td>' + (prompt.mentioned
-            ? '<span class="status win">' + icon('check') + ' Mentioned</span>'
-            : '<span class="status loss">' + icon('alert') + ' Not mentioned</span>') + '</td>' +
+            ? '<span class="status win">' + icon('check') + ' ' + winText + '</span>'
+            : '<span class="status loss">' + icon('alert') + ' ' + lossText + '</span>') + '</td>' +
           '<td class="hide-mobile">' + (prompt.pos == null ? '<span class="muted">—</span>' : '<b>#' + prompt.pos + '</b>') + '</td>' +
           '<td class="hide-mobile muted">' + esc(prompt.competitors.join(', ') || '—') + '</td>' +
           '<td><span class="trend ' + trendClass + '">' + arrow + ' ' + esc(prompt.delta) + '</span></td>' +
-          '<td><button class="row-action" type="button" data-prompt-index="' + index + '">View</button></td>' +
+          '<td><button class="row-action" type="button" data-prompt-index="' + index + '">' + viewText + '</button></td>' +
         '</tr>';
       }).join('');
     }
     const count = $('#promptCount');
-    if (count) count.textContent = 'Showing ' + rows.length + ' of ' + D.prompts.length + ' prompts';
+    if (count) count.textContent = isAr ? ('عرض ' + rows.length + ' من أصل ' + D.prompts.length + ' أسئلة') : ('Showing ' + rows.length + ' of ' + D.prompts.length + ' prompts');
     hydrate(tbody);
     syncPromptCounts();
   }

@@ -198,3 +198,49 @@
   .results-top h1 { font-size: 30px; }
   .audit-hero { padding-top: 34px; }
 }
+
+/* RTL Support for Audit Page */
+html[dir="rtl"] body.audit-page {
+  font-family: var(--font-arabic, 'IBM Plex Sans Arabic', sans-serif);
+  direction: rtl;
+}
+html[dir="rtl"] .audit-page .audit-hero,
+html[dir="rtl"] .audit-page .audit-card,
+html[dir="rtl"] .audit-page .aside-card {
+  text-align: right;
+}
+html[dir="rtl"] .audit-page .btn,
+html[dir="rtl"] .audit-page .lang-pill,
+html[dir="rtl"] .audit-page .results-badge,
+html[dir="rtl"] .audit-page .sample-link {
+  text-align: center;
+}
+html[dir="rtl"] .audit-form label {
+  text-align: right;
+  display: block;
+}
+html[dir="rtl"] .audit-form input,
+html[dir="rtl"] .audit-form select {
+  text-align: right;
+  direction: rtl;
+}
+html[dir="rtl"] .aside-list li {
+  text-align: right;
+}
+html[dir="rtl"] .aside-score {
+  text-align: right;
+}
+html[dir="rtl"] .scan-steps {
+  text-align: right;
+}
+html[dir="rtl"] .prompt-table th,
+html[dir="rtl"] .prompt-table td {
+  text-align: right;
+}
+html[dir="rtl"] .panel-head {
+  text-align: right;
+}
+html[dir="rtl"] .engine-bar,
+html[dir="rtl"] .scan-bar {
+  direction: ltr;
+}

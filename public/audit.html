@@ -37,63 +37,63 @@
 
       <div class="container audit-layout">
         <div class="audit-card">
-          <h2>Run your free scan</h2>
-          <p class="sub">60 seconds. No card. Built for single-location local businesses.</p>
+          <h2 data-i18n="cardTitle">Run your free scan</h2>
+          <p class="sub" data-i18n="cardSub">60 seconds. No card. Built for single-location local businesses.</p>
           <form class="audit-form" id="scanForm">
             <div class="field">
-              <label for="businessName">Business name</label>
+              <label for="businessName" data-i18n="nameLabel">Business name</label>
               <input id="businessName" name="business" type="text" placeholder="Glow Med Spa" autocomplete="organization" required>
             </div>
             <div class="field">
-              <label for="website">Website</label>
+              <label for="website" data-i18n="webLabel">Website</label>
               <input id="website" name="website" type="url" placeholder="https://glowmedspa.com" autocomplete="url" required>
             </div>
             <div class="field">
-              <label for="category">Category</label>
+              <label for="category" data-i18n="catLabel">Category</label>
               <select id="category" name="category" required>
-                <option value="">Choose a category</option>
-                <option value="Dental">Dental / orthodontics</option>
-                <option value="Med spa" selected>Med spa / aesthetics</option>
-                <option value="Home services">Home services (HVAC, plumbing, roofing)</option>
-                <option value="Law firm">Law firm</option>
-                <option value="Veterinary">Veterinary</option>
-                <option value="Auto repair">Auto repair</option>
-                <option value="Other">Other local service</option>
+                <option value="" data-i18n="optChooseCat">Choose a category</option>
+                <option value="Dental" data-i18n="optDental">Dental / orthodontics</option>
+                <option value="Med spa" selected data-i18n="optMedSpa">Med spa / aesthetics</option>
+                <option value="Home services" data-i18n="optHome">Home services (HVAC, plumbing, roofing)</option>
+                <option value="Law firm" data-i18n="optLaw">Law firm</option>
+                <option value="Veterinary" data-i18n="optVet">Veterinary</option>
+                <option value="Auto repair" data-i18n="optAuto">Auto repair</option>
+                <option value="Other" data-i18n="optOther">Other local service</option>
               </select>
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="city">City</label>
+                <label for="city" data-i18n="cityLabel">City</label>
                 <input id="city" name="city" type="text" placeholder="Dubai" autocomplete="address-level2" required>
               </div>
               <div class="field">
-                <label for="country">Country</label>
+                <label for="country" data-i18n="countryLabel">Country</label>
                 <select id="country" name="country" required>
-                  <option value="UAE" selected>United Arab Emirates</option>
-                  <option value="US">United States</option>
-                  <option value="UK">United Kingdom</option>
-                  <option value="Canada">Canada</option>
-                  <option value="Australia">Australia</option>
-                  <option value="Saudi Arabia">Saudi Arabia</option>
-                  <option value="Egypt">Egypt</option>
-                  <option value="Other">Other</option>
+                  <option value="Egypt" data-i18n="optEgypt">Egypt</option>
+                  <option value="UAE" selected data-i18n="optUAE">United Arab Emirates</option>
+                  <option value="Saudi Arabia" data-i18n="optKSA">Saudi Arabia</option>
+                  <option value="US" data-i18n="optUS">United States</option>
+                  <option value="UK" data-i18n="optUK">United Kingdom</option>
+                  <option value="Canada" data-i18n="optCanada">Canada</option>
+                  <option value="Australia" data-i18n="optAus">Australia</option>
+                  <option value="Other" data-i18n="optOtherCountry">Other</option>
                 </select>
               </div>
             </div>
             <div class="field">
-              <label for="email">Work email</label>
+              <label for="email" data-i18n="emailLabel">Work email</label>
               <input id="email" name="email" type="email" placeholder="you@business.com" autocomplete="email" required>
             </div>
-            <button class="btn btn-primary btn-block" type="submit">Run my free AI scan <span data-icon="arrow-right"></span></button>
-            <div class="fine">No card. We'll ask 12 real buyer questions across 4 AI engines. This prototype uses sample data — no data is sent.</div>
+            <button class="btn btn-primary btn-block" type="submit" id="btnRunScanSubmit"><span data-i18n="submitBtn">Run my free AI scan</span> <span data-icon="arrow-right"></span></button>
+            <div class="fine" data-i18n="fine">No card. We'll ask 12 real buyer questions across 5 AI engines. This prototype uses sample data — no data is sent.</div>
           </form>
-          <div class="sample-link"><button type="button" id="sampleBtn">Or see a sample report →</button></div>
+          <div class="sample-link"><button type="button" id="sampleBtn" data-i18n="sampleLink">Or see a sample report →</button></div>
         </div>
 
         <aside class="audit-aside">
           <div class="aside-card">
-            <h3>What you'll see</h3>
-            <p>A real baseline, not a generic SEO score.</p>
+            <h3 data-i18n="whatSee">What you'll see</h3>
+            <p data-i18n="whatSub">A real baseline, not a generic SEO score.</p>
             <div class="aside-score">
               <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
                 <circle cx="36" cy="36" r="29" fill="none" stroke="#2a323d" stroke-width="5"></circle>
@@ -101,22 +101,22 @@
                 <text x="36" y="42" text-anchor="middle" fill="#f4efe4" font-family="Georgia, serif" font-size="19">38</text>
               </svg>
               <div>
-                <small>Sample score</small>
-                <b>Not on the shortlist</b>
-                <span>2 of 12 prompts won</span>
+                <small data-i18n="sampleScore">Sample score</small>
+                <b data-i18n="sampleStatus">Not on the shortlist</b>
+                <span data-i18n="sampleWon">2 of 12 prompts won</span>
               </div>
             </div>
             <ul class="aside-list">
-              <li><span data-icon="check"></span> Which competitors AI names instead of you</li>
-              <li><span data-icon="check"></span> The 3 trust gaps costing you the answer</li>
-              <li><span data-icon="check"></span> A 90-day plan ranked by impact</li>
-              <li><span data-icon="check"></span> A report you can share with your team</li>
+              <li><span data-icon="check"></span> <span data-i18n="bullet1">Which competitors AI names instead of you</span></li>
+              <li><span data-icon="check"></span> <span data-i18n="bullet2">The 3 trust gaps costing you the answer</span></li>
+              <li><span data-icon="check"></span> <span data-i18n="bullet3">A 90-day plan ranked by impact</span></li>
+              <li><span data-icon="check"></span> <span data-i18n="bullet4">A report you can share with your team</span></li>
             </ul>
             <div class="aside-stats">
-              <div class="aside-stat"><b>45%</b><span>of consumers ask AI for local recommendations</span></div>
-              <div class="aside-stat"><b>1.2%</b><span>of locations get recommended by ChatGPT</span></div>
+              <div class="aside-stat"><b>45%</b><span data-i18n="stat1">of consumers ask AI for local recommendations</span></div>
+              <div class="aside-stat"><b>1.2%</b><span data-i18n="stat2">of locations get recommended by ChatGPT</span></div>
             </div>
-            <div class="aside-note">Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026. Demo data is illustrative.</div>
+            <div class="aside-note" data-i18n="asideNote">Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026. Demo data is illustrative.</div>
           </div>
         </aside>
       </div>
@@ -161,13 +161,13 @@
       <div class="container" style="padding-top:46px">
         <div class="results-top">
           <div>
-            <div class="eyebrow">Free scan report</div>
+            <div class="eyebrow" data-i18n="resEyebrow">Free scan report</div>
             <h1 class="display" id="resultTitle">Glow Med Spa is not on the shortlist — yet.</h1>
-            <p><span id="resultMeta">Dubai · Med spa · 12 buyer questions · 4 AI engines</span> · <span id="resultDate">just now</span></p>
+            <p><span id="resultMeta">Dubai · Med spa · 12 buyer questions · 5 AI engines</span> · <span id="resultDate">just now</span></p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="results-badge"><span data-icon="alert"></span> Not on the shortlist</span>
-            <button class="btn btn-light btn-sm" id="rescanTop">Scan again</button>
+            <span class="results-badge" id="resultsBadge"><span data-icon="alert"></span> <span data-i18n="resBadge">Not on the shortlist</span></span>
+            <button class="btn btn-light btn-sm" id="rescanTop" data-i18n="rescanBtn">Scan again</button>
           </div>
         </div>
 
@@ -179,10 +179,10 @@
               <text x="60" y="68" text-anchor="middle" fill="#f4efe4" font-family="Georgia, serif" font-size="28" id="scoreText">38</text>
             </svg>
             <div>
-              <small>Shortlist score</small>
-              <b>You appeared in 2 of 12 answers</b>
-              <span>Your top competitor appeared in 9 of 12. AI names 2–4 businesses per answer.</span>
-              <div class="delta">↑ 6 vs. last scan (sample)</div>
+              <small data-i18n="scoreLabel">Shortlist score</small>
+              <b id="scoreSummary" data-i18n="scoreSummary">You appeared in 2 of 12 answers</b>
+              <span id="scoreSubText" data-i18n="scoreSubText">Your top competitor appeared in 9 of 12. AI names 2–4 businesses per answer.</span>
+              <div class="delta" id="scoreDelta">↑ 6 vs. last scan (sample)</div>
             </div>
           </div>
           <div class="engine-grid" id="engineGrid"></div>
@@ -191,60 +191,65 @@
         <div class="result-grid">
           <div class="panel">
             <div class="panel-head">
-              <h2>The questions that matter</h2>
-              <span class="mini">6 of 12 shown</span>
+              <h2 data-i18n="questionsTitle">The questions that matter</h2>
+              <span class="mini" id="promptCountMini" data-i18n="promptCountMini">6 of 12 shown</span>
             </div>
             <table class="prompt-table">
               <thead>
-                <tr><th>Buyer question</th><th>Status</th><th>Named instead</th><th>Trend</th></tr>
+                <tr>
+                  <th data-i18n="thQ">Buyer question</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thCompetitor">Named instead</th>
+                  <th data-i18n="thTrend">Trend</th>
+                </tr>
               </thead>
               <tbody id="promptRows"></tbody>
             </table>
           </div>
           <div class="result-side">
             <div class="panel">
-              <div class="panel-head"><h2>Who AI names instead</h2><span class="mini">Share of voice</span></div>
+              <div class="panel-head"><h2 data-i18n="whoNamesTitle">Who AI names instead</h2><span class="mini" data-i18n="shareOfVoice">Share of voice</span></div>
               <div class="leader-list" id="leaderList"></div>
-              <div class="leader-note">AI names an average of 3.2 businesses per answer. You are in 2 of 12 prompts.</div>
+              <div class="leader-note" id="leaderNote" data-i18n="leaderNote">AI names an average of 3.2 businesses per answer. You are in 2 of 12 prompts.</div>
             </div>
             <div class="panel">
-              <div class="panel-head"><h2>What the answer looks like</h2><span class="mini">ChatGPT</span></div>
+              <div class="panel-head"><h2 data-i18n="answerTitle">What the answer looks like</h2><span class="mini">ChatGPT</span></div>
               <div class="answer-card">
                 <div class="ac-prompt">“best med spa in Dubai for acne scarring?”</div>
                 <div class="ac-answer">“Here are a few highly rated options: <b>The Aesthetic Lab</b> (4.8★, Dubai Marina), <b>Skin &amp; Co.</b> (4.7★, Jumeirah), <b>Lumière Clinic</b> (4.6★, Downtown)…”</div>
-                <div class="ac-you"><span data-icon="alert"></span> Your business is not mentioned in this answer.</div>
+                <div class="ac-you" id="acYou"><span data-icon="alert"></span> <span data-i18n="acNotMentioned">Your business is not mentioned in this answer.</span></div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="panel" style="margin-bottom:18px">
-          <div class="panel-head"><h2>Your 3 biggest trust gaps</h2><span class="mini">Fix these first</span></div>
+          <div class="panel-head"><h2 data-i18n="gapsTitle">Your 3 biggest trust gaps</h2><span class="mini" data-i18n="gapsSub">Fix these first</span></div>
           <div class="gaps" id="gapList"></div>
         </div>
 
         <div class="panel" style="margin-bottom:18px">
-          <div class="panel-head"><h2>Your 90-day shortlist plan</h2><span class="mini">Ranked by impact</span></div>
+          <div class="panel-head"><h2 data-i18n="planTitle">Your 90-day shortlist plan</h2><span class="mini" data-i18n="planSub">Ranked by impact</span></div>
           <div class="plan" id="planGrid"></div>
         </div>
 
         <div class="email-gate">
           <div>
-            <h3>Get the full 12-page report</h3>
-            <p>Includes all 12 prompts, engine-by-engine answers, the full Trust Graph and a prioritized fix plan you can hand to your team.</p>
+            <h3 data-i18n="gateTitle">Get the full 12-page report</h3>
+            <p data-i18n="gateDesc">Includes all 12 prompts, engine-by-engine answers, the full Trust Graph and a prioritized fix plan you can hand to your team.</p>
           </div>
           <form id="reportForm">
             <input type="email" id="reportEmail" placeholder="you@business.com" aria-label="Email for the report" required>
-            <button class="btn" type="submit">Email it to me <span data-icon="arrow-right"></span></button>
+            <button class="btn" type="submit"><span data-i18n="btnEmailMe">Email it to me</span> <span data-icon="arrow-right"></span></button>
           </form>
         </div>
 
         <div class="result-actions">
-          <a class="btn btn-primary" href="app.html">Open the full dashboard <span data-icon="arrow-right"></span></a>
-          <a class="btn btn-light" href="index.html#pricing">See plans</a>
-          <button class="btn btn-ghost" id="rescanBottom">Run another scan</button>
+          <a class="btn btn-primary" href="app.html"><span data-i18n="dashBtn">Open the full dashboard</span> <span data-icon="arrow-right"></span></a>
+          <a class="btn btn-light" href="index.html#pricing" id="linkPricing" data-i18n="plansBtn">See plans</a>
+          <button class="btn btn-ghost" id="rescanBottom" data-i18n="rescanBottom">Run another scan</button>
         </div>
-        <p class="result-note">Demo data · AI answers vary between runs. Shortlist reports patterns across multiple prompts, not a guaranteed ranking. Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026.</p>
+        <p class="result-note" data-i18n="resultNote">Demo data · AI answers vary between runs. Shortlist reports patterns across multiple prompts, not a guaranteed ranking. Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026.</p>
       </div>
     </section>
   </main>
