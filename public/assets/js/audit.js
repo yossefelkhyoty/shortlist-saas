@@ -142,20 +142,55 @@
     const competitors = scan.competitors || D.competitors;
     const gaps = scan.gaps || D.gaps;
     const plan = scan.plan || D.plan;
+    const total = scan.totalPrompts || prompts.length || 12;
+    const won = typeof scan.promptsWon === 'number' ? scan.promptsWon : prompts.filter((p) => p.mentioned).length;
+    const topCompetitor = competitors[0] || null;
+    const topName = topCompetitor ? topCompetitor.name : '';
+    const topWon = topName
+      ? prompts.filter((p) => Array.isArray(p.competitors) && p.competitors.indexOf(topName) !== -1).length || Math.round(((topCompetitor.score || 65) / 100) * total)
+      : 0;
 
     $('#resultTitle').textContent = isAr ? (business + ' ليس في القائمة القصيرة بعد.') : (business + ' is not on the shortlist — yet.');
-    $('#resultMeta').textContent = city + ' · ' + category + ' · ' + (scan.totalPrompts || 12) + (isAr ? ' سؤال شراء · ٥ محركات ذكاء اصطناعي' : ' buyer questions · 5 AI engines');
+    $('#resultMeta').textContent = city + ' · ' + category + ' · ' + total + (isAr ? ' سؤال شراء · ٥ محركات ذكاء اصطناعي' : ' buyer questions · 5 AI engines');
     $('#resultDate').textContent = isAr ? 'الآن' : 'just now';
     $('#scoreText').textContent = score;
+    $('#scoreSummary').textContent = isAr
+      ? 'ظهرت في ' + won + ' من أصل ' + total + ' إجابة'
+      : 'You appeared in ' + won + ' of ' + total + ' answers';
+    $('#scoreSubText').textContent = isAr
+      ? 'أقوى منافس لك ظهر في ' + topWon + ' من ' + total + '. الذكاء الاصطناعي يذكر عادة ٢–٤ أنشطة في الإجابة.'
+      : 'Your top competitor appeared in ' + topWon + ' of ' + total + '. AI typically names 2–4 businesses per answer.';
+    $('#promptCountMini').textContent = isAr
+      ? 'عرض ' + Math.min(6, total) + ' من أصل ' + total + ' سؤالاً'
+      : Math.min(6, total) + ' of ' + total + ' shown';
+    $('#leaderNote').textContent = isAr
+      ? 'الذكاء الاصطناعي يذكر عادة ٢–٤ أنشطة لكل إجابة. أنت ظاهر في ' + won + ' من ' + total + '.'
+      : 'AI typically names 2–4 businesses per answer. You appear in ' + won + ' of ' + total + ' prompts.';
 
     // Engine cards
+    const engineNotesAr = {
+      ChatGPT: 'البحث والاستشهادات',
+      Claude: 'تحليل الكيانات والاستدلال',
+      Gemini: 'خرائط جوجل والرسم المحلي',
+      Perplexity: 'مصادر عالية الموثوقية',
+      'Google AI': 'ملخصات AI والنتائج المحلية'
+    };
     $('#engineGrid').innerHTML = engines.map((e) => (
       '<div class="engine-card">' +
         '<div class="ec-top"><span class="ec-name"><span class="engine-dot" style="background:' + e.color + '"></span>' + esc(e.name) + '</span><span class="ec-score">' + e.score + '</span></div>' +
         '<div class="ec-bar"><i style="width:' + e.score + '%;background:' + e.color + '"></i></div>' +
-        '<div class="ec-note">' + (isAr ? ('يظهر في ' + (e.wins || 0) + ' من ' + (scan.totalPrompts || 12) + ' سؤال') : ('Appears in ' + (e.wins || 0) + ' of ' + (scan.totalPrompts || 12) + ' prompts')) + ' · ' + esc(e.note) + '</div>' +
+        '<div class="ec-note">' + (isAr ? ('يظهر في ' + (e.wins || 0) + ' من ' + (scan.totalPrompts || 12) + ' سؤال') : ('Appears in ' + (e.wins || 0) + ' of ' + (scan.totalPrompts || 12) + ' prompts')) + ' · ' + esc(isAr ? (engineNotesAr[e.name] || e.note) : e.note) + '</div>' +
       '</div>'
     )).join('');
+
+    const deltaEl = $('#scoreDelta');
+    if (deltaEl) {
+      const prev = typeof scan.previousScore === 'number' ? scan.previousScore : score - 6;
+      const diff = score - prev;
+      deltaEl.textContent = isAr
+        ? (diff >= 0 ? '↑ ' : '↓ ') + Math.abs(diff) + ' مقارنة بالفحص السابق (عينة)'
+        : (diff >= 0 ? '↑ ' : '↓ ') + Math.abs(diff) + ' vs. last scan (sample)';
+    }
 
     // Prompt table
     $('#promptRows').innerHTML = prompts.slice(0, 6).map((p) => {
@@ -297,6 +332,7 @@
   const I18N = {
     en: {
       langBtn: 'العربية',
+      demoPill: 'Interactive demo',
       back: 'Back to site',
       backLink: 'index.html',
       eyebrow: 'Free AI visibility scan',
@@ -315,7 +351,7 @@
       emailLabel: 'Work email',
       emailPlace: 'you@business.com',
       submitBtn: 'Run my free AI scan',
-      fine: "No card. We'll ask 12 real buyer questions across 5 AI engines. This prototype uses sample data — no data is sent.",
+      fine: 'No card. 12 buyer questions across 5 AI engines. Demo results are simulated; your scan is stored on this demo server only.',
       sampleLink: 'Or see a sample report →',
       whatSee: "What you'll see",
       whatSub: 'A real baseline, not a generic SEO score.',
@@ -329,8 +365,10 @@
       stat1: 'of consumers ask AI for local recommendations',
       stat2: 'of locations get recommended by ChatGPT',
       asideNote: 'Sources: BrightLocal LCRS 2026, SOCi Local Visibility Index 2026. Demo data is illustrative.',
-      scanTitle: 'Asking AI about ',
-      scanCitySub: 'Running real buyer questions in ',
+      scanTitle: 'Asking AI about',
+      scanCitySub: 'Running real buyer questions in',
+      scanDemoNote: 'This takes a few seconds in the demo.',
+      scanFootnote: 'Demo scan · simulated results · no emails sent',
       resEyebrow: 'Free scan report',
       resBadge: 'Not on the shortlist',
       rescanBtn: 'Scan again',
@@ -385,6 +423,7 @@
     },
     ar: {
       langBtn: 'English',
+      demoPill: 'عرض تفاعلي',
       back: 'الرجوع للموقع',
       backLink: 'ar.html',
       eyebrow: 'فحص مجاني للظهور في الذكاء الاصطناعي',
@@ -403,7 +442,7 @@
       emailLabel: 'البريد الإلكتروني للعمل',
       emailPlace: 'you@business.com',
       submitBtn: 'ابدأ فحص الذكاء الاصطناعي المجاني',
-      fine: 'بدون بطاقة. بنسأل ١٢ سؤال شراء حقيقي عبر ٥ محركات ذكاء اصطناعي. بيانات تجريبية آمنة.',
+      fine: 'بدون بطاقة. ١٢ سؤال شراء عبر ٥ محركات ذكاء اصطناعي. النتائج محاكاة للعرض، وبيانات الفحص بتتخزن على سيرفر التجربة فقط.',
       sampleLink: 'أو شوف نموذج تقرير تجريبي ←',
       whatSee: 'إيه اللي هتشوفه في التقرير؟',
       whatSub: 'فحص مبني على بيانات حقيقية وإشارات ثقة، مش مجرد SEO قديم.',
@@ -417,8 +456,10 @@
       stat1: 'من العملاء بيسألوا الذكاء الاصطناعي عن أفضل الخدمات القريبة',
       stat2: 'فقط من الشركات بيرشحها ChatGPT بالاسم',
       asideNote: 'المصادر: BrightLocal LCRS 2026، SOCi 2026. البيانات لغرض العرض التجريبي.',
-      scanTitle: 'بنسأل الذكاء الاصطناعي عن ',
-      scanCitySub: 'بنسأل عن حجز الخدمات الحقيقية في ',
+      scanTitle: 'بنسأل الذكاء الاصطناعي عن',
+      scanCitySub: 'بنسأل أسئلة الشراء الحقيقية في',
+      scanDemoNote: 'العملية بتاخد ثواني في العرض التجريبي.',
+      scanFootnote: 'فحص تجريبي · نتائج محاكاة · مفيش إيميلات بتتبعت',
       resEyebrow: 'تقرير الفحص المجاني',
       resBadge: 'لست في القائمة بعد',
       rescanBtn: 'إعادة الفحص',
@@ -473,7 +514,8 @@
     }
   };
 
-  let currentLang = localStorage.getItem('shortlist_lang') || 'ar';
+  let currentLang = localStorage.getItem('shortlist_lang') ||
+    ((navigator.language || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en');
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -483,6 +525,15 @@
 
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar'
+      ? 'فحص مجاني للظهور في الذكاء الاصطناعي — Shortlist'
+      : 'Free AI visibility scan — Shortlist';
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+      desc.setAttribute('content', lang === 'ar'
+        ? 'اعرف إذا كان ChatGPT وClaude وGemini وPerplexity وGoogle AI يرشحون نشاطك المحلي — وأهم ٣ فجوات ثقة تمنعك من القائمة.'
+        : 'See whether ChatGPT, Claude, Gemini, Perplexity and Google AI recommend your local business — and the three trust gaps keeping you off the shortlist.');
+    }
     if (lang === 'ar') {
       document.body.classList.add('rtl');
     } else {
@@ -603,16 +654,5 @@
   // Initialize language on load
   applyLanguage(currentLang);
 
-    window.hydrateIcons();
-  }
-
-  const auditLangBtn = $('#auditLangBtn');
-  if (auditLangBtn) {
-    auditLangBtn.addEventListener('click', () => {
-      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-    });
-  }
-
-  // Initialize language on load
-  applyLanguage(currentLang);
+  window.hydrateIcons();
 })();

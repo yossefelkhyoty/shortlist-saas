@@ -2,6 +2,7 @@
 saas_blueprint_and_playbook.md
 *.blueprint.md
 *playbook*.md
+!docs/growth-playbook-ar.md
 
 # Environment variables & secrets
 .env

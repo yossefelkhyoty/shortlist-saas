@@ -375,7 +375,7 @@
     const navCount = $('.side-nav a[data-page="prompts"] .count');
     if (navCount) navCount.textContent = String(total);
     const scanSub = $('#page-prompts .page-head p');
-    if (scanSub) scanSub.textContent = total + ' buyer questions tracked across 4 engines. Localized to Dubai, UAE.';
+    if (scanSub) scanSub.textContent = total + ' buyer questions tracked across 5 engines. Localized to Dubai, UAE.';
     const kpiSmall = $$('.kpi-card')[1] && $$('.kpi-card')[1].querySelector('.k-value small');
     if (kpiSmall) kpiSmall.textContent = '/ ' + total;
   }
@@ -1033,7 +1033,7 @@
     button.disabled = true;
     button.innerHTML = icon('refresh') + ' Scanning…';
     hydrate(button);
-    showToast('Scanning 12 prompts across 4 engines…');
+    showToast('Scanning 12 prompts across 5 engines…');
     setTimeout(() => {
       button.disabled = false;
       button.innerHTML = original;

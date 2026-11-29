@@ -20,6 +20,7 @@ module.exports = {
   DATA_DIR,
   SCANS_FILE,
   MAX_PERSISTED_SCANS: 100,
+  LEAD_WEBHOOK_URL: process.env.LEAD_WEBHOOK_URL || '',
   DEFAULT_LANGUAGE: 'ar',
   SUPPORTED_MARKETS: ['Egypt', 'UAE', 'Saudi Arabia', 'US', 'UK', 'Global']
 };

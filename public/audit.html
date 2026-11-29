@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free AI visibility scan — Shortlist</title>
-  <meta name="description" content="See whether ChatGPT, Gemini, Perplexity and Google AI recommend your local business — and the three trust gaps keeping you off the shortlist.">
+  <meta name="description" content="See whether ChatGPT, Claude, Gemini, Perplexity and Google AI recommend your local business — and the three trust gaps keeping you off the shortlist.">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -20,7 +20,7 @@
       </a>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <button type="button" class="lang-pill" id="auditLangBtn" title="تبديل اللغة / Switch Language"><span data-icon="globe"></span> <b id="auditLangLabel">العربية</b></button>
-        <span class="demo-pill">Interactive demo</span>
+        <span class="demo-pill" data-i18n="demoPill">Interactive demo</span>
         <a class="back" id="auditBackLink" href="index.html"><span data-icon="arrow-right" style="transform:scaleX(-1)"></span> Back to site</a>
       </div>
     </div>
@@ -30,9 +30,9 @@
     <!-- FORM VIEW -->
     <section id="auditView">
       <div class="container audit-hero">
-        <div class="eyebrow">Free AI visibility scan</div>
-        <h1 class="display">Is AI recommending your business?</h1>
-        <p>Enter your business and we'll ask the real questions your customers ask — across ChatGPT, Gemini, Perplexity and Google AI. You'll see your score, the competitors AI names instead, and the three gaps to fix first.</p>
+        <div class="eyebrow" data-i18n="eyebrow">Free AI visibility scan</div>
+        <h1 class="display" data-i18n="title">Is AI recommending your business?</h1>
+        <p data-i18n="subtitle">Enter your business and we'll ask the real questions your customers ask — across ChatGPT, Claude, Gemini, Perplexity and Google AI. You'll see your score, the competitors AI names instead, and the three gaps to fix first.</p>
       </div>
 
       <div class="container audit-layout">
@@ -85,7 +85,7 @@
               <input id="email" name="email" type="email" placeholder="you@business.com" autocomplete="email" required>
             </div>
             <button class="btn btn-primary btn-block" type="submit" id="btnRunScanSubmit"><span data-i18n="submitBtn">Run my free AI scan</span> <span data-icon="arrow-right"></span></button>
-            <div class="fine" data-i18n="fine">No card. We'll ask 12 real buyer questions across 5 AI engines. This prototype uses sample data — no data is sent.</div>
+            <div class="fine" data-i18n="fine">No card. 12 buyer questions across 5 AI engines. Demo results are simulated; your scan is stored on this demo server only.</div>
           </form>
           <div class="sample-link"><button type="button" id="sampleBtn" data-i18n="sampleLink">Or see a sample report →</button></div>
         </div>
@@ -139,8 +139,8 @@
               <circle cx="104" cy="108" r="3" fill="#6b5a8e"></circle>
             </svg>
           </div>
-          <h2>Asking AI about <span id="scanBusiness">your business</span>…</h2>
-          <p>Running real buyer questions in <span id="scanCity">your city</span>. This takes a few seconds in the demo.</p>
+          <h2><span data-i18n="scanTitle">Asking AI about</span> <span id="scanBusiness">your business</span>…</h2>
+          <p><span data-i18n="scanCitySub">Running real buyer questions in</span> <span id="scanCity">your city</span>. <span data-i18n="scanDemoNote">This takes a few seconds in the demo.</span></p>
           <div class="scan-steps" id="scanSteps">
             <div class="scan-step" data-step="0"><span class="st"></span> Finding the questions buyers ask</div>
             <div class="scan-step" data-step="1"><span class="st"></span> Asking ChatGPT</div>
@@ -151,7 +151,7 @@
             <div class="scan-step" data-step="6"><span class="st"></span> Auditing trust signals</div>
           </div>
           <div class="scan-bar"><i id="scanBar"></i></div>
-          <div style="font-size:9px;color:var(--muted-2);margin-top:14px">Demo scan · sample data · no data is sent</div>
+          <div style="font-size:9px;color:var(--muted-2);margin-top:14px" data-i18n="scanFootnote">Demo scan · simulated results · no emails sent</div>
         </div>
       </div>
     </section>

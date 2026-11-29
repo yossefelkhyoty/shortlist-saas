@@ -1,6 +1,6 @@
 /**
  * AI & Heuristic Evaluation Engine
- * Evaluates business visibility across ChatGPT, Gemini, Perplexity, and Google AI
+ * Evaluates business visibility across ChatGPT, Claude, Gemini, Perplexity, and Google AI
  */
 
 const { generateSchema } = require('./schemaGenerator');
@@ -38,7 +38,13 @@ function evaluateBusiness(params) {
         { q: `زراعة أسنان فورية في ${city} بالتجمع أو المعادي`, mentioned: true, pos: 3, engines: ['Google AI'], trend: 'up', delta: '+1' },
         { q: `أحسن مركز أسنان أطفال في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Google AI'], trend: 'down', delta: '−1' },
         { q: `أسعار تقويم الأسنان الشفاف في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini', 'Perplexity'], trend: 'flat', delta: '0' },
-        { q: `طوارئ أسنان مفتوح الجمعة في ${city}`, mentioned: false, pos: null, engines: ['Google AI'], trend: 'down', delta: '−2' }
+        { q: `طوارئ أسنان مفتوح الجمعة في ${city}`, mentioned: false, pos: null, engines: ['Google AI'], trend: 'down', delta: '−2' },
+        { q: `أفضل دكتور تجميل أسنان في ${city} لتغيير الابتسامة`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+        { q: `زراعة أسنان بدون ألم وتقسيط في ${city}`, mentioned: true, pos: 2, engines: ['Gemini', 'Google AI'], trend: 'up', delta: '+2' },
+        { q: `تقويم أسنان شفاف للكبار وأسعاره في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Perplexity'], trend: 'down', delta: '−1' },
+        { q: `أفضل دكتور حشو عصب في ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'Claude'], trend: 'flat', delta: '0' },
+        { q: `عيادة أسنان معتمدة من التأمين في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+        { q: `عيادة أسنان تستخدم أشعة ثلاثية الأبعاد في ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'Google AI'], trend: 'down', delta: '−1' }
       ];
       competitors = [
         { name: 'مركز دنتال كير التخصصي', score: 76, color: '#14513f' },
@@ -52,7 +58,13 @@ function evaluateBusiness(params) {
         { q: `علاج ندبات حب الشباب وتقطيع الألياف في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Perplexity'], trend: 'flat', delta: '0' },
         { q: `عيادة تجميل موثوقة في ${city} تقييم عالي`, mentioned: false, pos: null, engines: ['Google AI', 'ChatGPT'], trend: 'down', delta: '−1' },
         { q: `جلسات هايفو ونضارة بشرة في ${city}`, mentioned: false, pos: null, engines: ['Gemini', 'Perplexity'], trend: 'flat', delta: '0' },
-        { q: `أطباء تجميل معتمدين في مصر ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini', 'Google AI'], trend: 'down', delta: '−2' }
+        { q: `أطباء تجميل معتمدين في مصر ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini', 'Google AI'], trend: 'down', delta: '−2' },
+        { q: `أفضل دكتور جلدية لعلاج حب الشباب في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Claude'], trend: 'flat', delta: '0' },
+        { q: `جلسات تنظيف بشرة عميق في ${city}`, mentioned: true, pos: 4, engines: ['Gemini', 'Google AI'], trend: 'up', delta: '+1' },
+        { q: `فيلر شفايف طبيعي في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Perplexity'], trend: 'down', delta: '−1' },
+        { q: `إزالة الشعر بالليزر للرجال في ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'Claude'], trend: 'flat', delta: '0' },
+        { q: `علاج تساقط الشعر بالبلازما في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+        { q: `أفضل عيادة تجميل للعرايس في ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'Google AI'], trend: 'down', delta: '−1' }
       ];
       competitors = [
         { name: 'كلينيكا ديرما آند ليزر', score: 79, color: '#14513f' },
@@ -66,7 +78,13 @@ function evaluateBusiness(params) {
         { q: `شركة ${category} معتمدة وأسعارها مناسبة في ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'Perplexity'], trend: 'flat', delta: '0' },
         { q: `أحسن تجربة لـ ${category} في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Google AI'], trend: 'down', delta: '−1' },
         { q: `${category} شغال اليوم في ${city}`, mentioned: false, pos: null, engines: ['Google AI'], trend: 'down', delta: '−1' },
-        { q: `مقارنة بين أفضل مقدمي ${category} في ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'ChatGPT'], trend: 'flat', delta: '0' }
+        { q: `مقارنة بين أفضل مقدمي ${category} في ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'ChatGPT'], trend: 'flat', delta: '0' },
+        { q: `أفضل ${category} في ${city} مع ضمان`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+        { q: `${category} قريب مني في ${city}`, mentioned: true, pos: 2, engines: ['Gemini', 'Google AI'], trend: 'up', delta: '+1' },
+        { q: `أسعار ${category} في ${city} 2026`, mentioned: false, pos: null, engines: ['ChatGPT', 'Perplexity'], trend: 'down', delta: '−1' },
+        { q: `${category} يعمل يوم الجمعة في ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'Claude'], trend: 'flat', delta: '0' },
+        { q: `تقييمات ${category} في ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+        { q: `أفضل ${category} للشركات في ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'Google AI'], trend: 'down', delta: '−1' }
       ];
       competitors = [
         { name: `مجموعة الصفا الرائدة لـ ${category}`, score: 75, color: '#14513f' },
@@ -83,7 +101,13 @@ function evaluateBusiness(params) {
       { q: `recommended ${category} specialist in ${city}`, mentioned: false, pos: null, engines: ['Gemini', 'Perplexity'], trend: 'flat', delta: '0' },
       { q: `luxury ${category} clinic in ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'ChatGPT'], trend: 'down', delta: '−1' },
       { q: `affordable yet trusted ${category} in ${city}`, mentioned: false, pos: null, engines: ['Gemini', 'Google AI'], trend: 'flat', delta: '0' },
-      { q: `best customer service ${category} ${city}`, mentioned: false, pos: null, engines: ['Perplexity'], trend: 'down', delta: '−1' }
+      { q: `best customer service ${category} ${city}`, mentioned: false, pos: null, engines: ['Perplexity'], trend: 'down', delta: '−1' },
+      { q: `best ${category} for expats in ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+      { q: `same-day ${category} appointment in ${city}`, mentioned: true, pos: 4, engines: ['Gemini', 'Google AI'], trend: 'up', delta: '+1' },
+      { q: `${category} prices in ${city} 2026`, mentioned: false, pos: null, engines: ['ChatGPT', 'Perplexity'], trend: 'down', delta: '−1' },
+      { q: `female ${category} specialist in ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'Claude'], trend: 'flat', delta: '0' },
+      { q: `emergency ${category} open now in ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+      { q: `best ${category} for families in ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'Google AI'], trend: 'down', delta: '−1' }
     ];
     competitors = [
       { name: 'Apex Premier Care', score: 81, color: '#14513f' },
@@ -97,7 +121,13 @@ function evaluateBusiness(params) {
       { q: `highest reviewed ${category} specialist ${city}`, mentioned: false, pos: null, engines: ['Gemini', 'Perplexity'], trend: 'flat', delta: '0' },
       { q: `most trusted ${category} in ${city} area`, mentioned: false, pos: null, engines: ['Google AI', 'Perplexity'], trend: 'down', delta: '−1' },
       { q: `affordable verified ${category} ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Google AI'], trend: 'flat', delta: '0' },
-      { q: `best warranty ${category} provider ${city}`, mentioned: false, pos: null, engines: ['Perplexity'], trend: 'down', delta: '−2' }
+      { q: `best warranty ${category} provider ${city}`, mentioned: false, pos: null, engines: ['Perplexity'], trend: 'down', delta: '−2' },
+      { q: `best ${category} for homeowners in ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+      { q: `same-day ${category} near me in ${city}`, mentioned: true, pos: 3, engines: ['Gemini', 'Google AI'], trend: 'up', delta: '+1' },
+      { q: `${category} cost in ${city} 2026`, mentioned: false, pos: null, engines: ['ChatGPT', 'Perplexity'], trend: 'down', delta: '−1' },
+      { q: `emergency ${category} open now in ${city}`, mentioned: false, pos: null, engines: ['Google AI', 'Claude'], trend: 'flat', delta: '0' },
+      { q: `top rated ${category} with financing in ${city}`, mentioned: false, pos: null, engines: ['ChatGPT', 'Gemini'], trend: 'flat', delta: '0' },
+      { q: `licensed ${category} in ${city}`, mentioned: false, pos: null, engines: ['Perplexity', 'Google AI'], trend: 'down', delta: '−1' }
     ];
     competitors = [
       { name: 'Apex Solutions', score: 78, color: '#14513f' },
@@ -106,8 +136,26 @@ function evaluateBusiness(params) {
     ];
   }
 
-  const score = Math.floor(Math.random() * 14) + 32;
+  // Add named competitors to each prompt so the report shows who AI prefers.
+  const competitorNames = competitors.map((c) => c.name);
+  prompts = prompts.map((prompt, index) => Object.assign({}, prompt, {
+    competitors: prompt.mentioned
+      ? [competitorNames[index % competitorNames.length]]
+      : [
+          competitorNames[index % competitorNames.length],
+          competitorNames[(index + 1) % competitorNames.length]
+        ]
+  }));
+
+  // Deterministic demo score: repeat scans for the same business stay stable.
+  let seed = 0;
+  const seedText = businessName + '|' + city + '|' + category + '|' + country;
+  for (let i = 0; i < seedText.length; i += 1) {
+    seed = ((seed << 5) - seed + seedText.charCodeAt(i)) | 0;
+  }
   const promptsWon = prompts.filter(p => p.mentioned).length;
+  const baseScore = 28 + (promptsWon / prompts.length) * 36;
+  const score = Math.min(55, Math.max(24, Math.round(baseScore + (Math.abs(seed) % 8))));
 
   const gaps = [
     {

@@ -1,9 +1,6 @@
 {
   "version": 2,
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/ar", "destination": "/ar.html" },
-    { "source": "/audit", "destination": "/audit.html" },
-    { "source": "/app", "destination": "/app.html" }
-  ]
+  "trailingSlash": false,
+  "outputDirectory": "public"
 }

@@ -303,7 +303,7 @@ body.rtl .brand { font-family: var(--font-arabic); letter-spacing: 0; }
   gap: 64px;
   align-items: center;
 }
-.hero-copy { max-width: 620px; }
+.hero-copy { max-width: 620px; min-width: 0; }
 .hero .eyebrow { margin-bottom: 22px; }
 .hero h1 { margin-bottom: 24px; }
 .hero .lede { margin-bottom: 30px; }
@@ -312,7 +312,7 @@ body.rtl .brand { font-family: var(--font-arabic); letter-spacing: 0; }
 .hero-note svg { width: 14px; height: 14px; color: var(--green); }
 .hero-note .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted-2); }
 
-.hero-visual { position: relative; min-height: 540px; display: flex; align-items: center; justify-content: center; }
+.hero-visual { position: relative; min-height: 540px; min-width: 0; display: flex; align-items: center; justify-content: center; }
 .hero-glow {
   position: absolute;
   width: 460px;
@@ -757,10 +757,10 @@ body.rtl .footer-brand p { max-width: 320px; }
   .nav-inner { height: 68px; }
   .mobile-menu { inset-block-start: 68px; }
   .hero { padding: 48px 0 56px; }
-  .hero-visual { min-height: auto; padding: 10px 0 30px; }
-  .chat-card { transform: none; }
+  .hero-visual { min-height: auto; padding: 10px 0 30px; flex-direction: column; align-items: center; }
+  .chat-card { transform: none; width: 100%; }
   body.rtl .chat-card { transform: none; }
-  .score-float { position: relative; inset: auto; margin-top: -18px; margin-inline-start: 10px; width: 200px; transform: rotate(-2deg); }
+  .score-float { position: relative; inset: auto; flex: 0 0 auto; align-self: flex-start; margin-top: -18px; margin-inline-start: 10px; width: 200px; transform: rotate(-2deg); }
   body.rtl .score-float { margin-inline-start: 0; margin-inline-end: 10px; }
   .engine-float { display: none; }
   .hero-ctas .btn { width: 100%; }
@@ -784,6 +784,19 @@ body.rtl .footer-brand p { max-width: 320px; }
   .preview-head h4 { font-size: 13px; }
   .preview-kpis { grid-template-columns: repeat(2, 1fr); }
   .compare th, .compare td { padding: 12px 14px; }
+}
+
+@media (max-width: 520px) {
+  .nav-actions .btn-primary { display: none; }
+  .nav-inner { gap: 12px; }
+}
+
+@media (max-width: 380px) {
+  .brand { font-size: 21px; gap: 8px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .lang-switch-btn { padding: 6px 9px; font-size: 12px; gap: 5px; }
+  .nav-toggle { width: 40px; height: 40px; }
+  .nav-inner { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
