@@ -58,7 +58,10 @@ Search is undergoing the biggest platform shift in 25 years. Traditional SEO tra
 ├── docs/                       # Arabic launch & growth playbooks
 │   ├── launch-checklist-ar.md
 │   ├── growth-playbook-ar.md
-│   └── sales-scripts-ar.md
+│   ├── sales-scripts-ar.md
+│   ├── real-measurement-ar.md
+│   ├── measurement-template.csv
+│   └── facebook-posts-ar.md
 ├── src/                        # Modular backend architecture
 │   ├── config/
 │   │   └── config.js           # Centralized configuration & environment loader
@@ -216,6 +219,9 @@ Set `LEAD_WEBHOOK_URL` to forward a compact lead payload after each successful s
 - [`docs/launch-checklist-ar.md`](docs/launch-checklist-ar.md) — نشر الموقع، الدومين، Vercel، التحليلات، استقبال العملاء، وقائمة فحص قبل الإطلاق.
 - [`docs/growth-playbook-ar.md`](docs/growth-playbook-ar.md) — خطة أول ١٠٠ عميل، القنوات، الميزانية، مؤشرات الأداء، وتوقعات ٩٠ يوماً.
 - [`docs/sales-scripts-ar.md`](docs/sales-scripts-ar.md) — نصوص واتساب، إيميل، مكالمات، ومعالجة الاعتراضات بالعربي والإنجليزي.
+- [`docs/real-measurement-ar.md`](docs/real-measurement-ar.md) — كيف تقيس التحسن الحقيقي في شركة: خط أساس، إصلاحات، إعادة قياس، ومعايير حكم. **الفحص الحالي محاكاة وليس فحصاً حياً.**
+- [`docs/facebook-posts-ar.md`](docs/facebook-posts-ar.md) — ٣ بوستات جاهزة للنشر + إعداد إعلان فيسبوك منخفض التكلفة.
+
 
 ---
 

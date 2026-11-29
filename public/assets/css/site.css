@@ -177,7 +177,7 @@ body.rtl .btn svg { transform: scaleX(-1); }
 .btn-ghost:hover { background: rgba(14, 17, 22, 0.04); }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 13px; }
 .btn-lg { min-height: 56px; padding: 0 28px; font-size: 16px; }
-.btn-block { width: 100%; }
+.btn-block { width: 100%; white-space: normal; line-height: 1.25; padding: 12px 18px; text-align: center; }
 
 .link-arrow {
   display: inline-flex;
@@ -732,6 +732,11 @@ body.rtl .footer-brand p { max-width: 320px; }
   .pilot-inner { grid-template-columns: 1fr; gap: 36px; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
   .footer-col:last-child { display: none; }
+  /* Keep decorative callout cards inside the viewport on narrow tablets */
+  .preview-callout.one { inset-inline-end: 8px; }
+  .preview-callout.two { inset-inline-start: 8px; }
+  body.rtl .preview-callout.one { inset-inline-start: 8px; }
+  body.rtl .preview-callout.two { inset-inline-end: 8px; }
 }
 
 @media (max-width: 900px) {

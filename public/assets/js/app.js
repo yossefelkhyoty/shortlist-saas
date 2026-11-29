@@ -54,6 +54,90 @@
   let currentLang = localStorage.getItem('shortlist_lang') || 'en';
   let PAGE_TITLES = currentLang === 'ar' ? PAGE_TITLES_AR : PAGE_TITLES_EN;
 
+  /* ------------------------------------------------------------
+     Full Arabic UI layer.
+     The dictionary lives in i18n-ar.js; we translate rendered text
+     nodes and form labels, then keep newly rendered content in sync.
+     ------------------------------------------------------------ */
+  const UI_AR = window.SHORTLIST_AR_UI;
+  const translatedNodes = [];
+  const translatedAttrs = [];
+
+  function translateString(value) {
+    if (!UI_AR || currentLang !== 'ar') return null;
+    const raw = String(value == null ? '' : value);
+    if (!/[A-Za-z]{2}/.test(raw)) return null;
+    const exact = UI_AR.exact[raw.trim()];
+    if (exact) return exact === raw ? null : raw.replace(raw.trim(), exact);
+    let out = raw;
+    for (const pair of UI_AR.partial) {
+      if (out.indexOf(pair[0]) !== -1) out = out.split(pair[0]).join(pair[1]);
+    }
+    return out === raw ? null : out;
+  }
+
+  function translateDOM(root) {
+    if (!UI_AR || currentLang !== 'ar') return;
+    const target = root || document;
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !/[A-Za-z]{2}/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (!parent || parent.closest('script, style, textarea, code')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const found = [];
+    let node;
+    while ((node = walker.nextNode())) found.push(node);
+    found.forEach((item) => {
+      const next = translateString(item.nodeValue);
+      if (next === null || next === item.nodeValue) return;
+      if (!translatedNodes.some((entry) => entry.node === item)) {
+        translatedNodes.push({ node: item, original: item.nodeValue });
+      }
+      item.nodeValue = next;
+    });
+    const fields = target.querySelectorAll ? target.querySelectorAll('[placeholder], [title], [aria-label]') : [];
+    Array.from(fields).forEach((el) => {
+      ['placeholder', 'title', 'aria-label'].forEach((attr) => {
+        const value = el.getAttribute(attr);
+        if (!value) return;
+        const next = translateString(value);
+        if (next === null || next === value) return;
+        if (!translatedAttrs.some((entry) => entry.el === el && entry.attr === attr)) {
+          translatedAttrs.push({ el: el, attr: attr, original: value });
+        }
+        el.setAttribute(attr, next);
+      });
+    });
+  }
+
+  function restoreEnglish() {
+    translatedNodes.forEach((entry) => {
+      if (entry.node.isConnected) entry.node.nodeValue = entry.original;
+    });
+    translatedNodes.length = 0;
+    translatedAttrs.forEach((entry) => {
+      if (entry.el.isConnected) entry.el.setAttribute(entry.attr, entry.original);
+    });
+    translatedAttrs.length = 0;
+  }
+
+  function watchTranslations() {
+    if (!UI_AR || typeof MutationObserver === 'undefined') return;
+    let queued = false;
+    const observer = new MutationObserver(() => {
+      if (currentLang !== 'ar' || queued) return;
+      queued = true;
+      Promise.resolve().then(() => {
+        queued = false;
+        translateDOM(document);
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
   function applyAppLanguage(lang) {
     currentLang = lang;
     localStorage.setItem('shortlist_lang', lang);
@@ -152,7 +236,7 @@
     if (compP) compP.textContent = isAr ? 'من يرشحه الذكاء الاصطناعي بدلاً منك، ولماذا يفوزون بالإجابة.' : 'Who AI recommends instead of you, and why they win.';
 
     const trustH1 = $('#page-trust .page-head h1');
-    if (trustH1) trustH1.textContent = isAr ? 'شجرة إشارات الثقة (Trust Graph)' : 'Trust graph';
+    if (trustH1) trustH1.textContent = isAr ? 'شجرة إشارات الثقة' : 'Trust graph';
     const trustP = $('#page-trust .page-head p');
     if (trustP) trustP.textContent = isAr ? 'إشارات الثقة التي تقرؤها روبوتات ChatGPT وClaude وGemini.' : 'Signals AI uses to verify your business before recommending it.';
 
@@ -227,6 +311,9 @@
     // Rerender prompts table and tasks so headers match
     if (typeof renderPrompts === 'function') renderPrompts();
     if (typeof renderKanban === 'function') renderKanban();
+
+    if (lang === 'ar') translateDOM(document);
+    else restoreEnglish();
 
     hydrate();
   }
@@ -1306,6 +1393,7 @@
      Boot
      ------------------------------------------------------------ */
   function boot() {
+    watchTranslations();
     renderEngines();
     renderLeaders();
     renderFixes();
